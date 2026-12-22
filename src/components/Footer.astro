@@ -1,0 +1,14 @@
+---
+import { me, nav } from '../data/site';
+const bare = (p: string) => p.replace(/\/$/, ''), home = bare(Astro.url.pathname) === bare(import.meta.env.BASE_URL) ? '' : '/';
+---
+<footer class="foot" data-theme="ink">
+  <nav aria-label="Footer">{nav.map(([t, h]) => <a class="link" href={home + h}>{t}</a>)}<a class="link" href={me.page}>Résumé</a></nav>
+  <div class="s dim small"><p>Adarsh S, Coimbatore, 2026. Built with Astro, GSAP, three.js and Blender.</p><p>Set in Playfair and a modified copy of GitHub’s Hubot Sans, both under the <a href="/fonts/OFL.txt">Open Font License</a>. The search in “Ask” uses word vectors from <a href="/ask/LICENSE.txt">potion-base-8M</a> by Minish Lab. Google, the G logo and Google DeepMind are trademarks of Google LLC. Other logos belong to their owners.</p></div>
+</footer>
+<style>
+  .foot{position:relative;z-index:7;padding:1.4rem var(--m) 1.6rem}
+  nav{display:flex;flex-wrap:wrap;gap:0 1.5rem}
+  .small{display:flex;justify-content:space-between;gap:.6rem 3rem;margin-top:.8rem;padding-top:1rem;border-top:1px solid rgb(248 249 252/.22)}.small p:last-child{max-width:46em}
+  @media(max-width:820px){.small{display:block}.small p+p{margin-top:.6rem}}
+</style>

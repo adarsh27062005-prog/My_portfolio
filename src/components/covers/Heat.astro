@@ -1,0 +1,26 @@
+---
+/** IFDCS: a satellite's view of a steel plant, one square for each reading. Drawn for this page. */
+import { CELL, H, W, readings, squares } from '../../covers/heat';
+const r = readings(), hot = r.filter(q => q.k === 3), x0 = Math.min(...hot.map(q => q.x)) - CELL * 1.4, x1 = Math.max(...hot.map(q => q.x)) + CELL * 1.4, y0 = Math.min(...hot.map(q => q.y)) - CELL * 1.4, y1 = Math.max(...hot.map(q => q.y)) + CELL * 1.4, c = 26;
+---
+<svg class="heat pass" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMaxYMid slice">
+  <path class="k0" d={squares(r, 0)} /><path class="k1" d={squares(r, 1)} /><path class="k2" d={squares(r, 2)} />
+</svg>
+<svg class="heat" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMaxYMid slice">
+  <path class="k3" d={squares(r, 3)} />
+  <path class="box" pathLength="1" d={`M${x0} ${y0}H${x1 - c}L${x1} ${y0 + c}V${y1}H${x0 + c}L${x0} ${y1 - c}Z`} />
+</svg>
+<i class="beam"></i>
+<style>
+  .heat{position:absolute;inset:0;width:100%;height:100%}
+  .k0{fill:#AEB6CF}.k1{fill:var(--blue)}.k2{fill:var(--ink)}.k3{fill:var(--red)}
+  .box{fill:none;stroke:var(--red);stroke-width:3.5}
+  /* One pass of the satellite. What it has flown over stays on the map, and the odd heat is found last. */
+  .pass{clip-path:inset(0 0 0 0);transition:clip-path 1.5s cubic-bezier(.45,.1,.35,1)}
+  .beam{position:absolute;inset:0;border-right:3px solid var(--blue);background:linear-gradient(270deg,rgb(0 139 251 / .3),transparent 12%);opacity:0;transition:transform 1.5s cubic-bezier(.45,.1,.35,1),opacity .4s 1.4s}
+  .k3{transition:opacity .3s 1.35s}.box{stroke-dasharray:1;transition:stroke-dashoffset .8s 1.55s var(--out),opacity 0s 1.55s}
+  :global(.js [data-cover]:not(.go)) .pass{clip-path:inset(0 100% 0 0)}
+  :global(.js [data-cover]:not(.go)) .beam{transform:translateX(-100%);opacity:1}
+  :global(.js [data-cover]:not(.go)) :is(.k3,.box){opacity:0}
+  :global(.js [data-cover]:not(.go)) .box{stroke-dashoffset:1}
+</style>

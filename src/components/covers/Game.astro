@@ -1,0 +1,41 @@
+---
+/** Curio: one moment of a level. The player is the A of the name on the front page, and the gate stays shut until the puzzle is solved. */
+import { glyph, outline } from '../../scripts/letters';
+const slab = (x: number, y: number, w: number, h: number, c = 22) => `M${x} ${y}H${x + w - c}l${c} ${c}V${y + h}H${x + c}l${-c} ${-c}Z`;
+const size = 236, pen = { t: size * .29, b: size * .24, r: size * .35 }, [body] = glyph('A', size * .95, size, pen);
+// The feet hang back while it is in the air.
+for (const [i, dx, dy] of [[0, -14, 10], [7, -14, 10], [3, 10, -16], [4, 10, -16]]) { body[i][0] += dx; body[i][1] += dy; }
+const player = outline([body], -size * .475, -size);
+const arc = (t: number) => [500 + t * 640, 742 - 1040 * t * (1 - t)] as const;
+const shards = [.13, .29, .73, .88].map(t => { const [x, y] = arc(t); return [x, y - 40]; });
+const shard = (x: number, y: number, s: number) => { const w = s * .42, h = s * .66, m = x - w * .2, n = y - h * .2; return [[`M${x} ${y - h}L${m} ${n}L${x - w} ${n}Z`, '#FF7BA3'], [`M${x} ${y - h}L${x + w} ${n}L${m} ${n}Z`, '#FF0051'], [`M${x - w} ${n}L${m} ${n}L${x} ${y + h}Z`, '#D90045'], [`M${m} ${n}L${x + w} ${n}L${x} ${y + h}Z`, '#A80038']]; };
+const [px, py] = arc(.5), dots = [...Array(26)].map((_, i) => arc(i / 25)).filter(([x], i) => i > 1 && i < 24 && Math.abs(x - px) > 175);
+---
+<svg class="game" viewBox="0 0 1600 1000" preserveAspectRatio="xMinYMax slice">
+  <g class="far"><path d="M-420 1100L230 560L390 690L500 610L980 1100Z" /><path d="M640 1100L1130 410L1290 575L1420 470L2140 1100Z" /></g>
+  <g class="near"><path d="M230 560L330 642L280 1100H20Z" /><path d="M1130 410L1240 524L1190 1100H890Z" /></g>
+  <path class="ink" d={`M-400 742H638l22 22V1100H-400Z`} />
+  <path class="ink" d="M960 742H2000V1100H960Z" />
+  <g class="gate"><path class="ink" d={slab(1306, 330, 250, 58)} />{[0, 1, 2, 3].map(i => <rect class="ink" x={1328 + i * 60} y="376" width="26" height="374" />)}<path class="sign" d={slab(1351, 462, 160, 160, 26)} /><text x="1431" y="586" text-anchor="middle">?</text></g>
+  <g class="dots">{dots.map(([x, y], i) => <circle cx={x} cy={y - 40} r="6" style={`--i:${i}`} />)}</g>
+  {shards.map(([x, y], i) => <g class="shard" style={`--i:${i};transform-origin:${x}px ${y}px`}>{shard(x, y, 104).map(([d, c]) => <path d={d} fill={c} />)}</g>)}
+  <g class="me"><g class="hop"><g transform={`translate(${px} ${py + 70}) skewX(-4)`}><path class="ink" d={player} /><g data-eyes><circle class="eye" cx="-20" cy="-176" r="27" /><circle class="eye" cx="42" cy="-176" r="27" /><g class="look"><circle class="ink" cx="-20" cy="-176" r="13.5" /><circle class="ink" cx="42" cy="-176" r="13.5" /></g></g></g></g></g>
+</svg>
+<style>
+  .game{position:absolute;inset:0;width:100%;height:100%}
+  .far path{fill:#2B9EFC}.near path{fill:#54B1FD}
+  .ink{fill:var(--ink)}.eye,.sign{fill:var(--white)}
+  .dots circle{fill:var(--white)}
+  text{font-family:var(--sans);font-weight:760;font-size:132px;fill:var(--ink)}
+  .look{transform:translate(var(--ex,11px),var(--ey,-4px));transition:transform .18s var(--out)}
+  /* The wider the screen, the less sky it shows. The jump and the gate move down with it, so the menu never lies on a face. */
+  .me{translate:0 calc(var(--low,0)*1px)}.gate{translate:0 calc(var(--low,0)*.8px)}.shard,.dots{translate:0 calc(var(--low,0)*.5px)}
+  @media(min-width:821px) and (min-aspect-ratio:17/10){.game{--low:46}}@media(min-width:821px) and (min-aspect-ratio:37/20){.game{--low:96}}@media(min-width:821px) and (min-aspect-ratio:2/1){.game{--low:142}}@media(min-width:821px) and (min-aspect-ratio:9/4){.game{--low:180}}
+  /* One jump: level speed to the side, slowing down on the way up. */
+  .me{transition:transform .8s .15s cubic-bezier(.35,.55,.6,1)}.hop{transition:transform .8s .15s cubic-bezier(.12,.72,.35,1)}
+  .shard{transition:transform .6s calc(.25s + var(--i)*.14s) var(--out)}.dots circle{transition:opacity .2s calc(.1s + var(--i)*.03s)}
+  :global(.js [data-cover]:not(.go)) .me{transform:translateX(-330px)}
+  :global(.js [data-cover]:not(.go)) .hop{transform:translateY(330px)}
+  :global(.js [data-cover]:not(.go)) .shard{transform:scale(0)}
+  :global(.js [data-cover]:not(.go)) .dots circle{opacity:0}
+</style>

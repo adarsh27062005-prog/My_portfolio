@@ -1,0 +1,32 @@
+---
+/** A phishing mail whose phrases can be struck out. */
+import Fig from './Fig.astro';
+import { body, subject } from '../../data/mail';
+const { f } = Astro.props;
+---
+<Fig f={f} name="email" theme="red">
+  <p slot="side" class="score" aria-live="polite"><b class="v" data-n>98.4%</b><span data-say>phishing. MITRE technique T1566.002, a spearphishing link.</span></p>
+  <div class="mail">
+    <div class="sheet" data-mail>
+      <p class="subj">{subject.map(([t, w]) => <><button type="button" data-w={w} aria-pressed="false">{t}</button>{' '}</>)}</p>
+      {body.map(l => <p>{l.map(([t, w]) => <>{w ? <button type="button" data-w={w} aria-pressed="false">{t}</button> : t}{' '}</>)}</p>)}
+    </div>
+  </div>
+  <div slot="foot" class="bar" aria-hidden="true" data-bar></div>
+</Fig>
+<style>
+  .score{margin-top:clamp(1.6rem,5vh,3rem);max-width:19rem}.score b{display:block;font-size:var(--f-big);line-height:1;letter-spacing:-.04em}.score span{display:block;margin-top:.5rem}
+  .mail{height:100%;padding:var(--in);display:flex;align-items:center}
+  .sheet{width:100%;background:var(--white);--cut:clamp(1.3rem,2vw,2.2rem);clip-path:var(--facet);padding:clamp(1.4rem,2.6vw,2.8rem);font-size:var(--f-lede);line-height:1.68}
+  .sheet p+p{margin-top:.75em}.subj{font-weight:610;font-size:1.2em;line-height:1.5;border-bottom:1px solid var(--rule);padding-bottom:.6em;letter-spacing:-.02em}
+  .sheet button{display:inline;padding:.08em .26em;margin:0 -.1em;box-decoration-break:clone;-webkit-box-decoration-break:clone;background:color-mix(in srgb,var(--tint,transparent) var(--a,0%),transparent);transition:background .25s,opacity .25s}
+  .sheet button[aria-pressed=true]{background:none;text-decoration:line-through;text-decoration-thickness:.1em;opacity:.6}
+  @media(hover:hover){.sheet button:hover{outline:2px solid var(--ink)}}
+  .bar{grid-column:1/-1;position:relative;height:clamp(3.6rem,9vh,5.2rem);overflow:clip;background:var(--ink)}
+  .bar :global(i){--k:.9rem;position:absolute;top:0;bottom:0;left:0;transition:width .6s var(--out),transform .6s var(--out),background .15s}
+  .bar :global(.up){background:var(--red);clip-path:polygon(0 0,calc(100% - var(--k)) 0,100% 50%,calc(100% - var(--k)) 100%,0 100%,var(--k) 50%)}
+  .bar :global(.dn){background:var(--blue);clip-path:polygon(var(--k) 0,100% 0,calc(100% - var(--k)) 50%,100% 100%,var(--k) 100%,0 50%)}
+  .bar :global(i[data-on]){background:var(--white)}
+  :global(html:not(.js)) :is(.score,.bar){display:none}
+  @media(max-width:980px),(max-aspect-ratio:1/1){.mail{padding-top:1.4rem}.score{max-width:none}}
+</style>

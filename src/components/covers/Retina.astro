@@ -1,0 +1,25 @@
+---
+/** RetinoXAI: the demo's own photograph, and on it the places the evidence lies, drawn like hills on a map. The lines were drawn for this page. */
+import { contours, soft } from '../../covers/contour';
+// x, y, size and weight of each lesion in the photograph, moved into the square the disc is cut from
+const spots = [[.612, .22, .036, .9], [.645, .245, .036, .9], [.63, .315, .03, .7], [.655, .385, .022, .6], [.757, .36, .028, .74], [.83, .14, .036, 1], [.752, .24, .024, .7], [.6, .735, .026, .66], [.5, .72, .02, .55], [.84, .38, .022, .55]].map(([x, y, s, w]) => [(x * 1513 - 122) / 1.284, y * 1000, s * 1000, w]).filter(([x, y]) => Math.hypot(x - 500, y - 500) < 450);   // one lies outside the disc
+
+const f = (x: number, y: number) => spots.reduce((h, [a, b, s, w]) => h + w * Math.exp(-((x - a) ** 2 + (y - b) ** 2) / (2 * (s * 1.32) ** 2)), 0);
+const bands = [.16, .3, .5, .74].map(l => contours(f, l, 0, 0, 1000, 1000, 110, 110).map(c => soft(c)));
+const { first = false } = Astro.props;
+---
+<div class="disc" data-pic>
+  <img src="/img/retina.webp" width="1513" height="1285" alt="" loading={first ? 'eager' : 'lazy'} fetchpriority={first ? 'high' : undefined} decoding="async" />
+  <svg viewBox="0 0 1000 1000">{bands.map((b, i) => <g style={`--i:${i}`}>{b.map(d => <path d={d} />)}</g>)}</svg>
+</div>
+<style>
+  .disc{--d:var(--size,min(calc(var(--H,100svh)*1.12),64vw));position:absolute;width:var(--d);aspect-ratio:1;left:var(--x,71.5%);top:var(--y,calc(var(--H,100svh)*.035 + var(--d)/2));transform:translate(-50%,-50%)}
+  img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50.8% 50%;clip-path:circle(49.6% at 50% 50%);transition:clip-path 1.5s var(--out)}
+  svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+  path{fill:var(--red);fill-opacity:.13;stroke:#fff;stroke-width:2.2;vector-effect:non-scaling-stroke}
+  g:nth-child(4) path{fill-opacity:.34}
+  /* It opens at the optic nerve. Then the evidence spreads. */
+  g{transition:opacity .5s calc(.75s + (3 - var(--i))*.13s)}
+  :global(.js [data-cover]:not(.go)) img{clip-path:circle(0% at 21% 43%)}
+  :global(.js [data-cover]:not(.go)) g{opacity:0}
+</style>

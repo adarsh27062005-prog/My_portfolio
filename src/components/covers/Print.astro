@@ -1,0 +1,24 @@
+---
+/** CaseFile AI: a fingerprint, and in its ridges run the words of the phishing mail from the project page. */
+import { H, W, ridges } from '../../covers/print';
+import { bait } from '../../data/mail';
+const lines = ridges(), size = 16.5, em = size * .555, words = bait.join(' ').split(' '); let at = 0;
+// Every ridge takes as many whole words as fit.
+const said = lines.map(({ d, n, r }, i) => { const room = Math.floor((n - 14) / em); let s = ''; for (;;) { const w = words[at % words.length]; if ((s + ' ' + w).trim().length > room) break; s = (s + ' ' + w).trim(); at++; } return { d, n, s, i, r }; });
+---
+<div class="print" data-pic>
+  <svg viewBox={`0 0 ${W} ${H}`}>{said.map(l => <path id={`ridge${l.i}`} d={l.d} pathLength="1" style={`--r:${(l.r / 700).toFixed(2)}`} />)}</svg>
+  <svg class="said" viewBox={`0 0 ${W} ${H}`}>{said.filter(l => l.s.length > 2).map(l => <text font-size={size}><textPath href={`#ridge${l.i}`} startOffset="50%" text-anchor="middle">{l.s}</textPath></text>)}</svg>
+</div>
+<style>
+  .print{position:absolute;left:var(--x,48%);top:var(--y,4.5%);height:var(--h,122%);width:auto;aspect-ratio:1000/1260}
+  svg{position:absolute;inset:0;width:100%;height:100%}
+  path{fill:none;stroke:var(--ink);stroke-width:22.5;stroke-linecap:round;stroke-linejoin:round}
+  text{font-family:var(--sans);font-weight:660;fill:#FF7099;dominant-baseline:central;letter-spacing:.01em}
+  /* The ridges grow from the core outwards, then the words show in them. */
+  path{stroke-dasharray:1;transition:stroke-dashoffset .9s calc(var(--r)*.8s) var(--io),visibility 0s calc(var(--r)*.8s)}.said{transition:opacity .7s 1.15s}
+  :global(.js [data-cover]:not(.go)) path{stroke-dashoffset:1;visibility:hidden}
+  :global(.js [data-cover]:not(.go)) .said{opacity:.004}
+  /* The words are a drawing of their own, on a layer of its own and never quite at zero: the browser draws the 2,600 letters before the poster arrives, and does not sort them anew in every frame (130 ms on a slow phone). */
+  @media(prefers-reduced-motion:no-preference){:global(.js) .said{will-change:opacity}}
+</style>

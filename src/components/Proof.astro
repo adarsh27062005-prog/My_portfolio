@@ -1,0 +1,40 @@
+---
+import type { Case } from '../data/cases';
+import { keep } from '../data/site';
+/** What was measured: the numbers on the left, one picture of them on the right, drawn to scale. */
+const { proof } = Astro.props as { proof: Case['proof'] };
+const last = proof.ticks?.at(-1)?.[0] ?? 45;
+---
+<div class="all">
+  <div class="nums">
+    <h2 class="t" id="proof-h">{proof.title[0]} <em>{proof.title[1]}</em></h2>
+    <dl>{proof.nums.map(([n, t]) => <div><dt class="v">{n}</dt><dd set:html={keep(t)} /></div>)}</dl>
+  </div>
+  <div class="show">
+    {proof.units?.map(u => <figure><canvas data-units={`${u.total},${u.off}`} aria-hidden="true"></canvas><figcaption>{u.text}</figcaption></figure>)}
+    {proof.share && <ul class="share">{proof.share.map(([t, v]) => <li><span>{t}</span><i style={`--v:${v / 100}`} aria-hidden="true"></i></li>)}</ul>}
+    {proof.ticks && <ol class="ticks">{proof.ticks.map(([t, phase, what]) => <li class={what ? 'hit' : ''} style={`--x:${t / last}`}><b class="v">{t}</b><i aria-hidden="true"></i><span>{phase}{what && <em>{what}</em>}</span></li>)}</ol>}
+    {proof.table && <table><thead><tr>{proof.table[0].map((h, i) => <th scope="col">{i ? h : <span class="sr">Set</span>}</th>)}</tr></thead><tbody>{proof.table.slice(1).map(r => <tr>{r.map((v, i) => i ? <td>{v}</td> : <th scope="row">{v}</th>)}</tr>)}</tbody></table>}
+    {proof.note && <p class="s dim note">{proof.note}</p>}
+  </div>
+</div>
+<style>
+  .all{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--g)}.nums{grid-column:1/span 4}.show{grid-column:6/-1;padding-top:.4rem}
+  .nums dl{margin-top:clamp(1.8rem,5vh,3rem);display:grid;gap:1.2rem}.nums dt{font-size:var(--f-num);line-height:1}.nums dd{margin-top:.2rem;max-width:20em}
+  figure{margin:0}figure+figure{margin-top:2.2rem}canvas{display:none;width:100%}:global(.js) canvas{display:block}figcaption{margin-top:.9rem;max-width:38em}
+  .share{list-style:none;padding:0;display:grid;gap:1.4rem}.share span{display:block;font-weight:560;margin-bottom:.4rem}
+  .share i{display:block;height:clamp(3.4rem,9vh,5.6rem);width:calc(var(--v)*100%);background:var(--ink)}.share li:last-child i{background:var(--red)}
+  /* The run on its time scale. */
+  .ticks{list-style:none;padding:0;position:relative;height:13rem;margin-right:5rem}.ticks::before{content:'';position:absolute;left:0;right:0;top:5.1rem;height:3px;background:var(--ink)}
+  .ticks li{position:absolute;left:calc(var(--x)*100%);top:0;width:max-content}
+  .ticks b{display:block;height:4.2rem;display:flex;align-items:flex-end;font-size:var(--f-line);font-weight:400;line-height:1}.ticks i{display:block;width:3px;height:1.4rem;margin:.22rem 0 .6rem;background:var(--ink)}
+  .ticks span{display:block;color:var(--soft)}.ticks em{display:block;font-style:normal;font-weight:560;color:var(--ink)}
+  .ticks .hit b{font-size:var(--f-big)}.ticks .hit i{width:9px;height:2.6rem;margin:-.4rem 0 .02rem}.ticks .hit:nth-child(3) i{background:var(--red)}
+  table{border-collapse:collapse;margin-top:1.8rem;width:min(100%,30rem)}th,td{text-align:left;padding:.55rem 1.4rem .55rem 0;border-top:1px solid var(--rule);font-weight:400;font-variant-numeric:tabular-nums}thead th{border-top:0;font-size:var(--f-ui);color:var(--soft)}tbody th{font-weight:560}
+  .note{margin-top:.5rem}
+  @media(max-width:820px),(max-aspect-ratio:1/1){
+    .all{display:block}.show{margin-top:2.4rem}
+    .ticks{height:auto;margin:0;display:grid;gap:1.1rem}.ticks::before{left:4.9rem;right:auto;top:.4rem;bottom:.8rem;width:3px;height:auto}.ticks li{position:static;width:auto;display:grid;grid-template-columns:4rem 1.9rem 1fr;align-items:center}
+    .ticks b,.ticks .hit b{height:auto;font-size:2rem}.ticks i,.ticks .hit i{position:relative;margin:0;height:3px;width:1.1rem;justify-self:center}.ticks .hit i{height:9px;width:1.9rem}
+  }
+</style>

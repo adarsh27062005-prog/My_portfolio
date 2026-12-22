@@ -1,0 +1,55 @@
+---
+/** The two events on campus: one team photo and one closer photo each. The team photo opens on Adarsh and widens to everybody. */
+import { events } from '../data/events';
+import { keep } from '../data/site';
+const P = '/img/events/', W = { team: '(max-width: 760px) 92vw, 38vw', side: '(max-width: 760px) 44vw, 17vw' };
+---
+<section class="campus" id="campus" data-theme="paper" data-campus aria-labelledby="campus-h">
+  <i class="edge" data-edge aria-hidden="true"></i>
+  <header><h2 class="t" id="campus-h">Two events <em>I helped run</em></h2><p class="lede">Both with the Innovation Council at Amrita. I joined its student council in April 2026.</p></header>
+  <ol>{events.map(e => <li id={e.id}>
+    <div class="pics" style={`--a:${(e.side.ratio[0] / e.side.ratio[1]).toFixed(4)}fr;--b:${(e.team.ratio[0] / e.team.ratio[1]).toFixed(4)}fr`}>
+      <button type="button" class="ph side" data-zoom={`${P}${e.side.k}-full.webp`} data-w={e.side.full[0]} data-h={e.side.full[1]}><img src={`${P}${e.side.k}-640.webp`} srcset={`${P}${e.side.k}-360.webp 360w, ${P}${e.side.k}-640.webp 640w`} sizes={W.side} width={e.side.ratio[0]} height={e.side.ratio[1]} loading="lazy" alt={e.side.alt} /></button>
+      <button type="button" class="ph all" data-zoom={`${P}${e.id}-team-full.webp`} data-w={e.team.full[0]} data-h={e.team.full[1]}>
+        <span class="wide" data-pull={e.team.me.join(' ')}><img src={`${P}${e.id}-team-1200.webp`} srcset={[720, 1200, e.team.big].filter((w, i, a) => a.indexOf(w) === i).map(w => `${P}${e.id}-team-${w}.webp ${w}w`).join(', ')} sizes={W.team} width={e.team.ratio[0]} height={e.team.ratio[1]} loading="lazy" alt={e.team.alt} /></span>
+        <span class="tag" data-tag style={`left:${e.team.tag[0] * 100}%;top:${e.team.tag[1] * 100}%`} aria-hidden="true">me</span>
+      </button>
+    </div>
+    <div class="text">
+      <h3>{e.t} <em class="v">{e.role}</em></h3>
+      <p class="s dim num">{e.when}</p>
+      <p class="what" set:html={keep(e.text)} />
+      {'cert' in e && <p class="proof"><button type="button" class="link" data-cert={e.cert}>See the certificate</button></p>}
+    </div>
+    <dl>{e.nums.map(([n, t]) => <div><dt class="v">{n}</dt><dd>{t}</dd></div>)}</dl>
+  </li>)}</ol>
+</section>
+<style>
+  .campus{position:relative;z-index:4;background:var(--paper);padding:var(--air) var(--m) calc(var(--air) + 3vw);--edge:var(--paper)}
+  header{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--g);align-items:end}h2{grid-column:1/span 8}header p{grid-column:9/-1}
+  ol{list-style:none;padding:0;margin-top:clamp(2.2rem,6.4vh,4rem);display:grid;gap:clamp(3rem,8.5vh,5.2rem)}
+  li{display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:auto auto;column-gap:var(--g);scroll-margin-top:7rem}
+  /* Columns in the photos' own proportions, so both always have the same height. The close one stands on the outside. */
+  .pics{grid-column:1/span 7;grid-row:1/span 2;align-self:center;display:grid;grid-template-columns:var(--a) var(--b);gap:clamp(.7rem,1.1vw,1.2rem)}
+  li:nth-child(even) .pics{grid-column:6/-1;grid-template-columns:var(--b) var(--a)}li:nth-child(even) .side{order:2}
+  .ph{position:relative;display:block;min-width:0;overflow:hidden;cursor:zoom-in;clip-path:var(--facet);--cut:clamp(.9rem,1.4vw,1.7rem)}
+  .ph img{display:block;width:100%;height:auto}.wide{display:block;transform-origin:0 0}.side img,.wide img{transition:transform .9s var(--out)}
+  @media(hover:hover){.ph:hover img{transform:scale(1.035)}}
+  .ph:focus-visible{clip-path:none}
+  .tag{position:absolute;transform:translate(-50%,0);padding:.2em .62em .26em;font-size:.8rem;font-weight:610;line-height:1.2;letter-spacing:-.01em;color:#fff;background:#D90045;clip-path:polygon(0 0,100% 0,100% 100%,.45em 100%,0 calc(100% - .45em));transition:opacity .35s,transform .5s var(--out)}
+  .proof{margin-top:.5rem}
+  .tag.off{opacity:0;transform:translate(-50%,.7em)}
+  .text{grid-column:8/-1;align-self:end;padding-left:clamp(1.4rem,3.4vw,4.4rem)}li:nth-child(even) .text{grid-column:1/span 5;padding:0 clamp(1.4rem,3.4vw,4.4rem) 0 0}
+  h3{font-size:var(--f-line);font-weight:610;letter-spacing:-.036em;line-height:1.08}h3 em{display:block;font-style:normal;font-weight:400;letter-spacing:-.024em;font-size:.86em;margin-top:.12em}
+  .num{margin-top:.55rem}.what{margin-top:.9rem;max-width:31em;text-wrap:pretty}
+  dl{grid-column:8/-1;align-self:start;display:flex;gap:clamp(1.8rem,3vw,3.4rem);margin-top:1.3rem;padding-left:clamp(1.4rem,3.4vw,4.4rem)}li:nth-child(even) dl{grid-column:1/span 5;padding:0}
+  dt{font-size:var(--f-big);line-height:.95;letter-spacing:-.04em}dd{margin-top:.3rem;line-height:1.35}
+  @media(max-width:1000px) and (min-width:761px){header{display:block}header p{margin-top:1.1rem}li,li:nth-child(even){grid-template-columns:1fr auto;row-gap:1.4rem}li .pics,li:nth-child(even) .pics{grid-column:1/-1;grid-row:auto}li .text,li:nth-child(even) .text{grid-column:1;padding:0}li dl,li:nth-child(even) dl{grid-column:2;padding:0;margin:0}}
+  @media(max-width:760px){
+    /* The team across the page, then the close photo with the numbers beside it. */
+    header{display:block}header p{margin-top:1.1rem}
+    li,li:nth-child(even){grid-template-columns:44vw 1fr;grid-template-rows:none;column-gap:1.4rem}.pics{display:contents}
+    li .text,li:nth-child(even) .text{grid-column:1/-1;grid-row:1;padding:0;margin-bottom:1.4rem}.all{grid-column:1/-1;grid-row:2;margin-bottom:.8rem}.side{grid-column:1;grid-row:3}
+    li dl,li:nth-child(even) dl{grid-column:2;grid-row:3;align-self:center;flex-direction:column;gap:1.3rem;margin:0;padding:0}dt{font-size:var(--f-num)}
+  }
+</style>

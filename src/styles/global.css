@@ -1,0 +1,117 @@
+/* Cool paper, four flat colours, and glass where the work itself is shown. Two voices: Hubot Sans (our copy, with a plain zero) says what a thing is, Playfair says the rest. Every corner that is cut, is cut the same way. */
+@font-face{font-family:'Portfolio Sans';src:url('/fonts/portfolio-sans.woff2') format('woff2');font-weight:200 900;font-stretch:75% 125%;font-display:swap}
+@font-face{font-family:'Playfair';src:url('/fonts/playfair.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Google Sans Flex';src:url('/fonts/google-sans.woff2') format('woff2');font-weight:1 1000;font-display:swap}
+@font-face{font-family:'Portfolio Fallback';src:local('Arial');size-adjust:102%;ascent-override:94%;descent-override:24%}
+@property --p{syntax:'<number>';inherits:true;initial-value:1}
+
+:root{
+  --paper:#E9ECF1; --white:#F8F9FC; --ink:#14123C; --red:#FF0051; --blue:#008BFB;
+  --soft:#474570;                      /* second voice on paper, 7.4:1 */
+  --mist:#BFC2DB;                      /* second voice on ink, 9.6:1 */
+  --rule:rgb(20 18 60 / .18);
+  --sans:'Portfolio Sans','Portfolio Fallback',Arial,sans-serif; --serif:'Playfair',Didot,'Bodoni MT',Georgia,serif;
+  /* The type scale. Body text is 1rem; only the big one-line names and titles are fitted to their space instead. */
+  --f-cell:.82rem; --f-note:.875rem; --f-ui:.95rem; --f-sub:1.12rem; --f-entry:clamp(1.2rem,1.1rem + .4vw,1.32rem);
+  --f-say:clamp(1.05rem,1.35vw,1.45rem);      /* what a figure says */
+  --f-lede:clamp(1.18rem,1.42vw,1.6rem);
+  --f-tell:clamp(1.3rem,1.85vw,2.1rem);       /* a figure's question or verdict */
+  --f-line:clamp(1.75rem,2.6vw,3rem);         /* what a project does, third titles */
+  --f-num:clamp(2rem,2.9vw,3.4rem); --f-head:clamp(2.55rem,4.9vw,6rem); --f-title:clamp(2.55rem,5.5vw,6.8rem); --f-big:clamp(3rem,5.8vw,6.8rem);
+  --m:clamp(1.15rem,3vw,3.6rem); --g:clamp(1rem,1.7vw,2rem); --air:clamp(6rem,17vh,12rem);
+  --cut:clamp(.8rem,1.1vw,1.3rem);     /* the chamfer on buttons, prints and frames */
+  --out:cubic-bezier(.16,1,.3,1); --io:cubic-bezier(.77,0,.18,1);
+}
+/* --facet stands on every element, so each one can choose its own --cut. */
+*,*::before,*::after{box-sizing:border-box;margin:0;--facet:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,var(--cut) 100%,0 calc(100% - var(--cut)))}
+html{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:clamp(16px,.36vw + 12.4px,20px);font-weight:400;line-height:1.5;letter-spacing:-.006em;-webkit-text-size-adjust:100%;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;scrollbar-color:var(--ink) var(--paper);caret-color:var(--red);accent-color:var(--red)}
+body{overflow-x:clip;min-width:300px}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:clip}
+::selection{background:var(--red);color:#fff}
+[hidden]{display:none!important}
+img,svg,canvas,video{display:block;max-width:100%}
+a{color:inherit;text-decoration-thickness:.07em;text-underline-offset:.24em}
+button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:4px;border-radius:2px}
+main :is(a,button,input,textarea){scroll-margin:6.5rem 0 3rem}   /* the browser brings a focused link to the edge of the screen, and the menu stands there */
+[data-theme=ink] :focus-visible,[data-theme=red] :focus-visible,[data-theme=blue] :focus-visible{outline-color:var(--white)}
+h1,h2,h3,p,dl,dd,ul,ol{padding:0}
+p{text-wrap:pretty}
+
+/* A title is one line in each voice. */
+.t{font-size:var(--f-title);font-weight:610;line-height:.98;letter-spacing:-.042em;text-wrap:balance}
+.t em,.v{font-family:var(--serif);font-weight:400;font-style:normal;letter-spacing:-.028em;font-optical-sizing:auto}
+.t em{display:block;font-size:1.1em;line-height:.98}
+.lede{font-size:var(--f-lede);line-height:1.42;letter-spacing:-.012em;max-width:33em}
+.s{font-size:var(--f-note);line-height:1.45;letter-spacing:0}
+.dim{color:var(--soft)}[data-theme=ink] .dim{color:var(--mist)}
+.num{font-variant-numeric:tabular-nums}
+.nb{white-space:nowrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:fixed;left:var(--m);top:-5rem;z-index:100;background:var(--ink);color:var(--white);padding:.8em 1.2em;transition:top .2s}.skip:focus{top:1rem}
+[data-theme=ink]{background:var(--ink);color:var(--white)}[data-theme=red]{background:var(--red);color:var(--ink)}[data-theme=blue]{background:var(--blue);color:var(--ink)}[data-theme=white]{background:#fff}
+
+/* Titles come in behind one slanted edge of light, once. */
+@supports (mask-image:linear-gradient(#000,#000)){
+  .js .t:not(.seen){-webkit-mask-image:linear-gradient(102deg,#000 42%,transparent 58%);mask-image:linear-gradient(102deg,#000 42%,transparent 58%);-webkit-mask-size:260% 160%;mask-size:260% 160%;-webkit-mask-position:100% 30%;mask-position:100% 30%}
+  .js .t.seen{-webkit-mask-image:linear-gradient(102deg,#000 42%,transparent 58%);mask-image:linear-gradient(102deg,#000 42%,transparent 58%);-webkit-mask-size:260% 160%;mask-size:260% 160%;animation:lit 1.5s var(--out) both}
+  .js .t.done{-webkit-mask:none;mask:none;animation:none}
+}
+@keyframes lit{from{-webkit-mask-position:100% 30%;mask-position:100% 30%}to{-webkit-mask-position:0 30%;mask-position:0 30%}}
+
+/* Buttons are one cut piece. The shape sits on ::before, so the focus ring is never clipped.
+   Gradients on this site stay within four stops, counting the two a browser adds when a stop is not at 0 or 100%: the fifth makes the GPU build a much heavier program, about 200 ms in the middle of a scroll. */
+.btn{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;min-height:3.25rem;padding:.2rem 1.7rem;font-weight:560;font-size:1rem;letter-spacing:-.012em;text-decoration:none;color:var(--white);white-space:nowrap;transition:color .25s}
+.btn::before{content:'';position:absolute;inset:0;z-index:-1;--cut:.85rem;clip-path:var(--facet);background:url(/img/glint.webp) -200% 50%/56% 260% no-repeat,var(--b,var(--ink));transition:background-color .3s,background-position 0s,clip-path .5s var(--out)}
+.btn:active::before{--cut:.35rem}
+[data-theme=ink] .btn{--b:var(--white);color:var(--ink)}
+.link{display:inline-flex;align-items:center;min-height:2.75rem;font-weight:500;text-decoration-line:underline;text-decoration-color:color-mix(in srgb,currentColor 38%,transparent);transition:text-decoration-color .25s}
+@media(hover:hover){
+  .btn:hover::before{--cut:1.35rem;background-position:330% 50%;transition:background-color .3s,background-position .8s var(--out),clip-path .5s var(--out)}
+  .link:hover{text-decoration-color:currentColor}
+}
+
+/* The search needs its script. */
+html:not(.js) a[href$="#ask"]{display:none!important}
+
+/* First visit: the signature writes itself, then the ink opens. Pure CSS, so it always leaves. */
+.load{display:none}
+/* For the first moment only the opening exists. main.ts adds the sections below it one by one, so no single step holds up the page. */
+.boot main>:not(:first-child,.in),.boot body>footer:not(.in){display:none}
+.intro .load{display:grid;place-items:center;position:fixed;inset:0;z-index:90;background:var(--ink);color:var(--red);pointer-events:none;animation:open .95s var(--io) 1.55s both}
+.load svg{width:min(29rem,58vw);height:auto;animation:write 1.35s cubic-bezier(.45,.05,.35,1) .15s both}
+@keyframes write{from{--p:0}to{--p:1}}
+@keyframes open{from{clip-path:polygon(0 0,100% 0,100% 100%,0 100%);visibility:visible}to{clip-path:polygon(0 0,100% 0,100% -24%,0 0);visibility:hidden}}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}.intro .load{display:none}.js .t{-webkit-mask:none!important;mask:none!important}}
+@media print{.load,.nav{display:none!important}.js .t{-webkit-mask:none!important;mask:none!important}}
+
+/* A section arrives on a slant. The script flattens it, by the time the section lands. */
+.edge{display:none;position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:11vw;background:var(--edge);clip-path:polygon(0 100%,100% 0,100% 100%);transform-origin:50% 100%;pointer-events:none;z-index:1;will-change:transform}
+
+/* Prints open at full size. The controls stay in one place, whatever the shape of the print. */
+.zoom{border:0;margin:0;padding:1rem var(--m) 1.3rem;background:none;color:var(--white);width:100%;height:100%;max-width:none;max-height:none;overflow:hidden}
+.zoom[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:1rem}
+.zoom::backdrop{background:rgb(20 18 60/.96)}.zoom[open]::backdrop{animation:come .45s both}.zoom :is(.ctl,.cap){animation:come .5s .12s both}
+.zoom.out,.zoom.out::backdrop{opacity:0;transition:opacity .18s}
+@keyframes come{from{opacity:0}}
+.zoom .room{container-type:size;display:grid;place-items:center}.zoom img{width:min(100cqw,100cqh*var(--r));height:auto;aspect-ratio:var(--r);background:center/100% 100% no-repeat;--cut:1.4rem;clip-path:var(--facet)}
+.zoom .btn{--b:var(--white);color:var(--ink)}
+.zoom .ctl{display:flex;gap:.6rem}.zoom .ctl [data-x]{margin-left:auto}.zoom .cap{font-size:var(--f-ui);color:var(--mist)}.zoom .cap b{font-weight:560;font-size:var(--f-sub);color:var(--white);margin-right:.5rem}
+
+/* Without JavaScript each figure hides its own live parts, and only its words stay. */
+html:not(.js) [data-copy]{display:none}html:not(.js) .nav{position:absolute}
+
+/* Pages. The next page rises on the same slant the sections use. Into a project, the machine stays where it is and the page changes around it. */
+@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+.nav{view-transition-name:nav}
+.vt .stage{view-transition-name:stage}.vt .hero .line{view-transition-name:line}.vt .hero .go{view-transition-name:go}
+::view-transition-group(root){animation-duration:.8s}
+::view-transition-old(root){animation:none;opacity:1;mix-blend-mode:normal}
+::view-transition-new(root){animation:page .8s var(--io) both;mix-blend-mode:normal}
+@keyframes page{from{clip-path:polygon(0 calc(100% + 11vw),100% 100%,100% 100%,0 100%)}to{clip-path:polygon(0 0,100% -11vw,100% 100%,0 100%)}}
+::view-transition-group(stage){animation-duration:.8s;animation-timing-function:var(--io);overflow:clip}
+::view-transition-old(stage),::view-transition-new(stage){width:100%;height:100%;object-fit:cover;animation-duration:.4s}
+::view-transition-new(go){animation:page .6s var(--out) .4s both}::view-transition-group(line){animation-duration:.5s}
+.back::view-transition-old(root){z-index:2;animation:page .7s var(--io) reverse both}.back::view-transition-new(root){animation:none}   /* going back lets the page fall away again */
+::view-transition-group(nav){z-index:5}

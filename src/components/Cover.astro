@@ -1,0 +1,17 @@
+---
+/** The picture of a project. It fills the box it stands in; the box says where the picture sits with --x, --y and a size. The part marked data-pic is what travels to the next page. */
+import Retina from './covers/Retina.astro';
+import Heat from './covers/Heat.astro';
+import Sheet from './covers/Sheet.astro';
+import Game from './covers/Game.astro';
+import Trains from './covers/Trains.astro';
+import Print from './covers/Print.astro';
+import { work } from '../data/work';
+const { k, first = false } = Astro.props as { k: string; first?: boolean };
+const C = { retino: Retina, ifdcs: Heat, anomaly: Sheet, curio: Game, rail: Trains, casefile: Print }[k]!;
+---
+<div class={`cover ${k}`} data-cover={k} data-pic={['ifdcs', 'curio'].includes(k) ? '' : undefined} role="img" aria-label={work.find(w => w.k === k)!.alt}><C first={first} /></div>
+<style>
+  .cover{position:absolute;inset:0;overflow:hidden}
+  :global([data-cover] svg){max-width:none}
+</style>

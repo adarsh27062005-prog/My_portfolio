@@ -1,0 +1,14 @@
+---
+/** A real screen of the product, as large as the page. A phone gets one window of it, cut along the product's own edges and large enough to read. */
+import type { Shot } from '../data/cases';
+const { src, alt, note, h = 1350, phone = [0, 0, 1200, h / 2] } = Astro.props as Shot, w = 2400;
+const [x, y] = phone, W = phone[2] - x, H = phone[3] - y, pc = (v: number) => `${+(v * 100).toFixed(2)}%`;
+---
+<figure class="screen"><div style={`--shape:${W}/${H};--sw:${pc(1200 / W)};--sx:${pc(-x / W)};--sy:${pc(-y / H)}`}><img src={`/img/screens/${src}.webp`} srcset={`/img/screens/${src}-s.webp 1200w, /img/screens/${src}.webp ${w}w`} sizes={`(max-width:640px) ${Math.round(94 * 1200 / W)}vw, 94vw`} width={w} height={h} alt={alt} loading="lazy" decoding="async" /></div>{note && <figcaption class="s dim">{note}</figcaption>}</figure>
+<style>
+  .screen{padding-inline:var(--m)}
+  div{--cut:clamp(1.1rem,2.2vw,2.6rem);clip-path:var(--facet)}
+  img{display:block;width:100%;height:auto}
+  figcaption{margin-top:.8rem}
+  @media(max-width:640px){div{position:relative;aspect-ratio:var(--shape);overflow:hidden}img{position:absolute;left:var(--sx);top:var(--sy);width:var(--sw);max-width:none}}
+</style>

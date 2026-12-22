@@ -1,0 +1,870 @@
+{
+"Known questions": [
+[
+"who are you?",
+"I’m Adarsh|look inside"
+],
+[
+"tell me about yourself",
+"I’m Adarsh|look inside|I enjoy"
+],
+[
+"what do you study",
+"integrated MSc|fourth-year"
+],
+[
+"where do you study?",
+"fourth-year|integrated MSc"
+],
+[
+"which university",
+"fourth-year|integrated MSc"
+],
+[
+"when do you graduate",
+"graduate in 2028"
+],
+[
+"are you available for an internship?",
+"open to an internship"
+],
+[
+"are you looking for a job",
+"open to an internship|full-time"
+],
+[
+"can I hire you",
+"open to an internship|full-time|Contact me"
+],
+[
+"where do you live",
+"based in"
+],
+[
+"where are you from?",
+"based in"
+],
+[
+"what languages do you speak",
+"three languages"
+],
+[
+"do you speak tamil",
+"three languages"
+],
+[
+"how can I contact you?",
+"Contact me"
+],
+[
+"what's your email",
+"Contact me"
+],
+[
+"phone number?",
+"phone number"
+],
+[
+"what is your gpa",
+"CGPA"
+],
+[
+"cgpa",
+"CGPA"
+],
+[
+"can I download your cv",
+"résumé, my CV"
+],
+[
+"show me your resume",
+"résumé"
+],
+[
+"have you worked for a real company",
+"worked for a company|real client"
+],
+[
+"do you have work experience?",
+"worked for a company|data science intern"
+],
+[
+"tell me about your internship",
+"worked for a company|In that internship|data science intern"
+],
+[
+"what did you do at your internship",
+"In that internship|worked for a company|data science intern|manual data checks"
+],
+[
+"did your work have any impact",
+"80%|45 of 46|30% more"
+],
+[
+"have you worked with clients",
+"real client|one client"
+],
+[
+"how much time did you save",
+"80%|30% more"
+],
+[
+"what is your best project?",
+"RetinoXAI|look inside|Curio won|live demos"
+],
+[
+"what have you built",
+"RetinoXAI|IFDCS|Curio|three AI apps|platform"
+],
+[
+"have you done anything in healthcare",
+"RetinoXAI|Connected Value Health"
+],
+[
+"medical imaging",
+"RetinoXAI"
+],
+[
+"how accurate is retinoxai",
+"611"
+],
+[
+"how accurate are your models",
+"611|45 of 46|98.78"
+],
+[
+"do you know computer vision",
+"computer vision"
+],
+[
+"have you worked with satellite images",
+"satellite"
+],
+[
+"fire detection",
+"fire"
+],
+[
+"how does curio work",
+"Curio"
+],
+[
+"did you make a game",
+"Curio"
+],
+[
+"what is signalfailure",
+"SignalFailure"
+],
+[
+"have you built ai agents",
+"agents"
+],
+[
+"do you know rag",
+"RAG"
+],
+[
+"have you used large language models",
+"large language models"
+],
+[
+"experience with llms",
+"large language models|agents"
+],
+[
+"do you know mcp?",
+"MCP"
+],
+[
+"phishing detection",
+"CaseFile"
+],
+[
+"cybersecurity",
+"CaseFile"
+],
+[
+"can you explain how a model decides",
+"SHAP|evidence"
+],
+[
+"explainable ai",
+"explainable|look inside"
+],
+[
+"do you know python",
+"Python"
+],
+[
+"which programming languages do you know",
+"I code in"
+],
+[
+"do you know react",
+"React"
+],
+[
+"can you build a website",
+"websites and web apps|full-stack"
+],
+[
+"do you know sql",
+"SQL"
+],
+[
+"what databases have you used",
+"databases"
+],
+[
+"power bi",
+"Power BI"
+],
+[
+"can you make dashboards",
+"dashboards|AI Analytics"
+],
+[
+"machine learning frameworks",
+"machine learning"
+],
+[
+"deep learning",
+"deep learning|neural networks"
+],
+[
+"have you used docker",
+"Docker"
+],
+[
+"do you write tests",
+"pytest|98 tests"
+],
+[
+"time series forecasting",
+"time series"
+],
+[
+"nlp",
+"text in CaseFile|large language|writing style"
+],
+[
+"what did you win?",
+"2nd Runner-Up"
+],
+[
+"any awards",
+"2nd Runner-Up|Elite"
+],
+[
+"which hackathons did you attend",
+"hackathons"
+],
+[
+"did you work with google",
+"Google DeepMind"
+],
+[
+"do you work well in a team",
+"in a team|Team"
+],
+[
+"leadership experience",
+"coordinator|council|organise"
+],
+[
+"have you organised events",
+"organise|coordinator"
+],
+[
+"what certificates do you have",
+"certificates"
+],
+[
+"cloud computing",
+"cloud computing"
+],
+[
+"quantum",
+"quantum"
+],
+[
+"design skills",
+"design"
+],
+[
+"can I see your code",
+"GitHub"
+],
+[
+"can I try your projects",
+"live demos"
+],
+[
+"how did you make this site",
+"This website"
+],
+[
+"how does this work",
+"This search"
+],
+[
+"is my question sent to a server",
+"This search"
+],
+[
+"do you like football",
+"-"
+],
+[
+"what is your favourite food",
+"-"
+],
+[
+"what is the capital of france",
+"-"
+],
+[
+"are you married",
+"-"
+],
+[
+"asdfgh",
+"-"
+],
+[
+"salary expectations",
+"internship"
+],
+[
+"what are you currently studying at college",
+"integrated MSc|fourth-year"
+],
+[
+"whats ur name",
+"I’m Adarsh"
+],
+[
+"is adarsh a student",
+"I’m Adarsh|integrated MSc"
+],
+[
+"how old are you",
+"fourth-year"
+],
+[
+"could you join our team next summer",
+"open to an internship|full-time"
+],
+[
+"do you want an internship at our startup",
+"open to an internship"
+],
+[
+"i would like to offer you a position",
+"open to an internship|Contact"
+],
+[
+"which part of india are you in",
+"based in"
+],
+[
+"are you fluent in english",
+"three languages"
+],
+[
+"give me your mail id",
+"Contact me"
+],
+[
+"how should i get hold of you",
+"Contact me"
+],
+[
+"linkedin profile",
+"Contact me"
+],
+[
+"can i ring you",
+"phone"
+],
+[
+"is there a pdf of your cv",
+"résumé"
+],
+[
+"what did you do before this",
+"worked for a company|intern"
+],
+[
+"any prior experience in industry",
+"worked for a company|intern"
+],
+[
+"what was the outcome of your internship",
+"In that internship|80%|worked for a company"
+],
+[
+"how did you help the company",
+"80%|In that internship|real client|worked for a company"
+],
+[
+"henry schein",
+"Henry Schein|80%"
+],
+[
+"tell me about the health solutions company",
+"Connected Value"
+],
+[
+"which of your projects is about health",
+"RetinoXAI|Connected Value Health"
+],
+[
+"how do you detect diabetic retinopathy",
+"RetinoXAI|Two neural|Grad-CAM"
+],
+[
+"how often is the eye model right",
+"611"
+],
+[
+"does the model make mistakes",
+"611|45 of 46|98.78"
+],
+[
+"how do you spot a fire from space",
+"IFDCS"
+],
+[
+"difference between a wildfire and an industrial fire",
+"IFDCS"
+],
+[
+"project about trains",
+"SignalFailure"
+],
+[
+"who is to blame when ai agents fail",
+"SignalFailure"
+],
+[
+"did you build something for kids to learn",
+"Curio"
+],
+[
+"platformer game",
+"Curio"
+],
+[
+"how do you catch a phishing mail",
+"CaseFile"
+],
+[
+"virus detection in files",
+"CaseFile"
+],
+[
+"tool for checking spreadsheets",
+"Anomaly Intelligence"
+],
+[
+"how do you find errors in excel",
+"Anomaly Intelligence"
+],
+[
+"something that forecasts sales",
+"AI Analytics|time series"
+],
+[
+"what have you made for your university",
+"Submission Evaluator|Genesis|council"
+],
+[
+"are you comfortable with javascript",
+"JavaScript|websites"
+],
+[
+"have you ever used r",
+"I code in"
+],
+[
+"experience in java",
+"I code in"
+],
+[
+"do you use pytorch",
+"machine learning|neural"
+],
+[
+"have you fine tuned a model",
+"machine learning|large language|neural"
+],
+[
+"which llm apis have you worked with",
+"large language models|Gemini|Groq"
+],
+[
+"retrieval augmented generation",
+"RAG|retrieval"
+],
+[
+"do you know langchain",
+"large language models|agents"
+],
+[
+"have you deployed anything",
+"deploy|live demos"
+],
+[
+"are you familiar with kubernetes",
+"Docker|deploy"
+],
+[
+"what do you use for charts",
+"dashboards|CSV into charts"
+],
+[
+"can you work with postgres",
+"PostgreSQL"
+],
+[
+"how do you make ai trustworthy",
+"look inside|explain|evidence"
+],
+[
+"why did the model say that",
+"explain|SHAP|heatmaps"
+],
+[
+"have you ever won anything",
+"2nd Runner-Up"
+],
+[
+"best hackathon result",
+"2nd Runner-Up"
+],
+[
+"how many teams did you beat",
+"220"
+],
+[
+"were you selected by google",
+"Google DeepMind"
+],
+[
+"have you led a team",
+"coordinator|in a team|council"
+],
+[
+"what do you do besides coding",
+"council|organise|coordinator|enjoy"
+],
+[
+"event management",
+"coordinator|organise"
+],
+[
+"have you studied quantum computers",
+"quantum"
+],
+[
+"did you take any courses",
+"certificates|course"
+],
+[
+"do you have an aws certification",
+"cloud computing|certificates|deploy"
+],
+[
+"can you do ux",
+"UI and UX"
+],
+[
+"where can i find your repos",
+"GitHub"
+],
+[
+"is there something i can play with",
+"live demos|game"
+],
+[
+"what technology is behind this page",
+"This website"
+],
+[
+"does this use chatgpt",
+"This search|large language"
+],
+[
+"do you store what i type",
+"This search"
+],
+[
+"who won the world cup",
+"-"
+],
+[
+"best pizza in town",
+"-"
+],
+[
+"what is your religion",
+"-"
+],
+[
+"tell me a joke",
+"-"
+],
+[
+"do you have a girlfriend",
+"-"
+],
+[
+"weather tomorrow",
+"-"
+],
+[
+"qwerty zxcv",
+"-"
+],
+[
+"how do i bake bread",
+"-"
+]
+],
+"New questions": [
+[
+"hello what are you studying these days",
+"integrated MSc|fourth-year"
+],
+[
+"when is your graduation",
+"graduate in 2028"
+],
+[
+"looking for an intern who knows python",
+"open to an internship|Python"
+],
+[
+"do you accept freelance work",
+"open to an internship|Contact"
+],
+[
+"what city do you call home",
+"based in"
+],
+[
+"can you talk in malayalam",
+"three languages"
+],
+[
+"drop me your email address",
+"Contact me"
+],
+[
+"is your cv available online",
+"résumé"
+],
+[
+"what was your role at value health",
+"Connected Value Health|In that internship"
+],
+[
+"what companies have you interned with",
+"Connected Value Health|data science intern"
+],
+[
+"did a business ever use something you made",
+"real client|80%|worked for a company"
+],
+[
+"how much manual work did you remove",
+"80%"
+],
+[
+"show me something about eyes",
+"eye|RetinoXAI|retina"
+],
+[
+"what networks are inside the eye project",
+"Two neural"
+],
+[
+"how reliable is the retina model",
+"611"
+],
+[
+"where do you get satellite data",
+"satellites|satellite"
+],
+[
+"how many fires did you get right",
+"45 of 46"
+],
+[
+"can your tool find a wrong value in a spreadsheet",
+"Anomaly"
+],
+[
+"do you know how to write tests for software",
+"pytest|98 tests"
+],
+[
+"an ai that makes games",
+"Curio"
+],
+[
+"how many people were in the nitrostack competition",
+"220"
+],
+[
+"third place",
+"2nd Runner-Up"
+],
+[
+"what happened at the google hackathon",
+"Google DeepMind"
+],
+[
+"why did the trains pile up",
+"SignalFailure"
+],
+[
+"how do you blame the right agent",
+"SignalFailure"
+],
+[
+"is this email a scam",
+"CaseFile"
+],
+[
+"how do you recognise malware",
+"CaseFile"
+],
+[
+"what have you done with csv files",
+"CSV"
+],
+[
+"do you help run events",
+"organise|coordinator"
+],
+[
+"are you part of any student body",
+"council"
+],
+[
+"what is your strongest programming language",
+"I code in"
+],
+[
+"can you write c++",
+"I code in"
+],
+[
+"do you know typescript",
+"TypeScript"
+],
+[
+"what python libraries do you use",
+"pandas|scikit-learn|machine learning"
+],
+[
+"have you built a rag pipeline",
+"RAG|retrieval"
+],
+[
+"experience with gemini",
+"Gemini"
+],
+[
+"can you do front end work",
+"websites"
+],
+[
+"how do you deploy your apps",
+"deploy"
+],
+[
+"which bi tools do you know",
+"Power BI|dashboards"
+],
+[
+"do you know mysql",
+"MySQL"
+],
+[
+"quantum computing certificate",
+"quantum"
+],
+[
+"which online courses did you finish",
+"certificates|course"
+],
+[
+"have you studied design",
+"design"
+],
+[
+"show me heatmaps",
+"heatmaps|Grad-CAM"
+],
+[
+"what does shap do",
+"SHAP"
+],
+[
+"how did you make the 3d models on this site",
+"This website"
+],
+[
+"does my text leave the browser",
+"This search"
+],
+[
+"your github please",
+"GitHub"
+],
+[
+"can i see a demo",
+"live demos"
+],
+[
+"what are you most proud of",
+"2nd Runner-Up|look inside|80%"
+],
+[
+"how tall are you",
+"-"
+],
+[
+"is it going to rain",
+"-"
+],
+[
+"what is the meaning of life",
+"-"
+],
+[
+"do you smoke",
+"-"
+],
+[
+"best movie of 2025",
+"-"
+],
+[
+"buy cheap shoes",
+"-"
+],
+[
+"what is 12 times 14",
+"-"
+],
+[
+"do you play guitar",
+"-"
+]
+]
+}

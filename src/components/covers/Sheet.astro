@@ -1,0 +1,26 @@
+---
+/** Anomaly Intelligence: a crop of the workbook, set so large that the one empty cell can't hide. Rows are made up, the same ones as in the figure on the project page. */
+import { cell } from '../../data/sheet';
+const cols = ['D', 'E', 'F', 'G', 'H'], rows = [44, 45, 46, 47, 48, 49, 50, 51];
+---
+<div class="sheet">
+  <table data-pic>
+    <thead><tr><td></td>{cols.map(c => <th class:list={{ on: c === 'F' }}>{c}</th>)}</tr></thead>
+    <tbody>{rows.map((r, i) => <tr style={`--i:${i}`}><th class:list={{ on: r === 47 }}>{r}</th>{cols.map(c => <td class:list={{ bad: c === 'F' && r === 47, beside: (c === 'F') !== (r === 47) }}>{c === 'F' && r === 47 ? '' : cell(c + r, 'Order_line_item')}</td>)}</tr>)}</tbody>
+  </table>
+</div>
+<style>
+  .sheet{position:absolute;inset:0;overflow:hidden}
+  table{position:absolute;left:var(--x,30%);top:var(--y,-3%);border-collapse:collapse;font-size:var(--fs,min(calc(var(--H,100svh)*.072),4.6vw));font-weight:560;letter-spacing:-.045em;line-height:1;white-space:nowrap;color:var(--mist);font-variant-numeric:tabular-nums}
+  td,th{height:1.92em;padding:0 .5em;border:1px solid rgb(191 194 219 / .26);text-align:left;font-weight:inherit;transition:color .3s}
+  th{font-size:.46em;height:auto;padding:.9em 1em;letter-spacing:0;font-weight:500;color:var(--mist);text-align:center}
+  thead td{border-top-color:transparent;border-left-color:transparent}
+  td:nth-child(2),td:nth-child(3){text-align:right}
+  .on{color:var(--white)}
+  .beside{color:var(--white)}
+  .bad{background:var(--red);min-width:5.4em;transition:background-color .35s .78s}
+  /* The check reads down the rows and stops at the empty one. */
+  tr{transition:visibility 0s calc(var(--i,0)*.13s + .1s)}
+  :global(.js [data-cover]:not(.go)) tbody tr{visibility:hidden}
+  :global(.js [data-cover]:not(.go)) .bad{background-color:transparent}
+</style>

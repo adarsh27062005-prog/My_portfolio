@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://adarsh27062005-prog.github.io/sitemap.xml

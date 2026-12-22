@@ -1,0 +1,44 @@
+---
+/** The 4:2:1 rule on an eye you can tap. */
+import Fig from './Fig.astro';
+import { beads, nerve, rim, spots, tangles, vessels } from '../../covers/eye';
+const { f } = Astro.props;
+const signs = [['Bleeding', 4], ['Beaded veins', 2], ['Tangled vessels', 1]] as const, start = [0, 1, 2], quarters = ['Upper left', 'Upper right', 'Lower right', 'Lower left'];
+---
+<Fig f={f} name="rule" theme="ink">
+  <div slot="side" class="side">
+    <div class="signs" role="group" aria-label="Sign to add">{signs.map(([t, n], i) => <button type="button" data-sign={i} aria-pressed={i ? 'false' : 'true'}><span>{t}</span><span class="need" aria-hidden="true">{[...Array(n)].map((_, j) => <i data-on={!i && j < start.length ? '' : undefined}></i>)}</span></button>)}</div>
+    <p class="verdict v" aria-live="polite" data-verdict>Not severe by this rule. Bleeding is in 3 of 4 quarters.</p>
+  </div>
+  <div class="eye">
+    <svg viewBox="0 0 600 600" role="img" aria-label="A drawn retina, divided into four quarters.">
+      <circle class="ball" cx="300" cy="300" r={rim} />
+      <circle class="spot" cx="352" cy="304" r="30" /><circle class="nerve" cx={nerve[0]} cy={nerve[1]} r="37" />
+      <g class="tree">{vessels.map(([d, w]) => <path d={d} stroke-width={w} />)}</g>
+      <path class="cross" d="M300 16V584M16 300H584" />
+      {[0, 1, 2, 3].map(q => <><g class="blood" data-mark={`0${q}`} data-on={start.includes(q) ? '' : undefined}>{spots[q].map(([x, y, r, a], i) => <ellipse cx={x} cy={y} rx={r} ry={i % 3 ? r : r * .62} style={`--i:${i}${i % 3 ? '' : `;rotate:${a}deg`}`} />)}</g><g class="bead" data-mark={`1${q}`}>{beads[q].map(([x, y, r], i) => <circle cx={x} cy={y} r={r} style={`--i:${i}`} />)}</g><path class="knot" data-mark={`2${q}`} d={tangles[q]} pathLength="1" /></>)}
+    </svg>
+    {quarters.map((t, q) => <button type="button" class={`q${q}`} data-quarter={q} aria-pressed={start.includes(q) ? 'true' : 'false'} aria-label={`${t} quarter`}></button>)}
+  </div>
+</Fig>
+<style>
+  .side{margin-top:clamp(1.4rem,4vh,2.4rem)}
+  .signs{display:grid;gap:.35rem;max-width:21rem}
+  .signs button{position:relative;isolation:isolate;display:flex;justify-content:space-between;align-items:center;min-height:3rem;padding:0 1.1rem;font-weight:540;transition:color .2s}
+  .signs button::before{content:'';position:absolute;inset:0;z-index:-1;--cut:.7rem;clip-path:var(--facet);background:rgb(191 194 219/.14);transition:background .2s}
+  .signs [aria-pressed=true]{color:var(--ink)}.signs [aria-pressed=true]::before{background:var(--white)}
+  @media(hover:hover){.signs button:not([aria-pressed=true]):hover::before{background:rgb(191 194 219/.26)}}
+  .need{display:flex;gap:.28rem}.need i{width:.95rem;height:.95rem;border:2px solid currentColor;transition:background .2s,border-color .2s}
+  .need i[data-on]{background:var(--c);border-color:var(--c)}.signs button{--c:var(--red)}.signs button+button{--c:var(--blue)}.signs button+button+button{--c:#8E90B8}
+  .verdict{margin-top:1.4rem;font-size:var(--f-tell);line-height:1.16;min-height:3.5em;max-width:17em}
+
+  .eye{position:relative;width:min(100% - 2*var(--in),84svh,46rem);aspect-ratio:1;margin:var(--in) var(--in) var(--in) auto}
+  svg{width:100%;height:100%;overflow:visible}.ball{fill:#1F1C54;stroke:var(--mist);stroke-width:2.5}.spot{fill:#17154A}.nerve{fill:var(--mist)}
+  .tree path{fill:none;stroke:#6C6AA8;stroke-linecap:round;stroke-linejoin:round}.cross{stroke:var(--mist);stroke-width:2;stroke-dasharray:1 9;stroke-linecap:round}
+  .blood{fill:var(--red)}.bead{fill:var(--blue)}.knot{fill:none;stroke:var(--white);stroke-width:4;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:0;transition:stroke-dashoffset .7s var(--out),opacity .2s}.knot[data-on]{stroke-dashoffset:0;opacity:1}
+  :is(.blood,.bead)>*{transform-box:fill-box;transform-origin:50% 50%;scale:0;transition:scale .35s calc(var(--i)*14ms) var(--out)}:is(.blood,.bead)[data-on]>*{scale:1}
+  .eye button{position:absolute;width:50%;height:50%;border-radius:100% 0 0 0;transition:background .2s}.q0,.q1{top:0}.q2,.q3{bottom:0}.q0,.q3{left:0}.q1,.q2{right:0}.eye .q1{border-radius:0 100% 0 0}.eye .q2{border-radius:0 0 100% 0}.eye .q3{border-radius:0 0 0 100%}
+  @media(hover:hover){.eye button:hover{background:rgb(255 255 255/.07)}}.eye button:focus-visible{outline-offset:-6px}
+  :global(html:not(.js)) :is(.signs,.eye button){display:none}
+  @media(max-width:980px),(max-aspect-ratio:1/1){.eye{margin:1rem auto var(--in)}.signs{max-width:none}.verdict{min-height:2.4em}}
+</style>

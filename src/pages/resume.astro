@@ -1,0 +1,91 @@
+---
+/** The résumé on one page of A4. On a wide screen it looks like the print, on a phone it is one column. Every size is in em, so the print only sets another font size. */
+import Base from '../layouts/Base.astro';
+import Sign from '../components/Sign.astro';
+import { me, keep } from '../data/site';
+import { certs, council, intro, jobs, more, projects, skills, study, type Row } from '../data/resume';
+import { word } from '../scripts/letters';
+const parts: [string, Row[]][] = [['Experience', jobs], ['Projects', projects]], W = 1880, H = 164, name = (r: Row) => r.pic.includes('anomaly') ? 'Anomaly Intelligence' : r.t;
+---
+<Base title="Résumé of Adarsh S, data science student" description="One page: two internships, eight projects with their results, skills, studies and certificates." path="/resume/" image="/img/og/resume.jpg" alt="The top of the résumé: the name in large letters, two internships and their results">
+  <header class="bar">
+    <a class="home" href="/" aria-label="Adarsh S, front page"><Sign /></a>
+    <p><button class="btn" type="button" data-paper>Print this page</button><a class="link" href={me.resume} target="_blank" rel="noopener">Full résumé (PDF)</a></p>
+  </header>
+  <main id="main" class="sheet">
+    <svg class="big" viewBox={`0 0 ${W} ${H}`} aria-hidden="true">{word('ADARSH', W, H).map(d => <path fill-rule="evenodd" d={d} />)}</svg>
+    <div class="top">
+      <div><h1>Adarsh S, data science student in Coimbatore</h1><p set:html={keep(intro)} /></div>
+      <ul><li><a href={`mailto:${me.email}`}>{me.email}</a></li><li><a href={me.linkedin}>{me.linkedin.replace('https://www.', '')}</a></li><li><a href={me.github}>{me.github.replace('https://', '')}</a></li><li data-here hidden><a href="/"></a></li></ul>
+    </div>
+    {parts.map(([title, rows]) => <section>
+      <h2>{title}</h2>
+      {rows.map(r => <article>
+        <img src={`/img/${r.pic}`} width="460" height="307" alt="" />
+        <div class="what">
+          <h3>{r.t}</h3><p class="at">{r.at}, <span class="nb">{r.when}</span></p>
+          <p set:html={keep(r.text)} />
+          <p class="with">{r.tools}{r.links && <span class="go">{r.links.map(([t, h]) => <><a href={h} target="_blank" rel="noopener" aria-label={`${t}, ${name(r)}`}>{t}</a> </>)}<a class="web" href={`/work/${r.page}/`} aria-label={`How it works, ${name(r)}`}>How it works</a></span>}</p>
+        </div>
+        <p class="won"><b>{r.num}</b> <span set:html={keep(r.of)} /></p>
+      </article>)}
+      {title === 'Projects' && <div class="more">{more.map(m => <article><h3>{m.t}</h3><p class="at">{m.when}</p><p class="with"><span class="say">{m.text}</span> <span class="go">{m.links.map(([t, h]) => <><a href={h} target="_blank" rel="noopener" aria-label={`${t}, ${m.t}`}>{t}</a> </>)}</span></p></article>)}</div>}
+    </section>)}
+    <div class="foot">
+      <section><h2>Skills</h2><dl>{skills.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl></section>
+      <section><h2>Studies</h2><h3>{study.t}</h3><p class="at">{study.at}, {study.when}</p><p>{study.text}</p><p>{study.speak}</p></section>
+      <section><h2>On campus</h2><h3>{council.t}</h3><p class="at">{council.when}</p><p set:html={keep(council.text)} /></section>
+      <section><h2>Certificates</h2><ul>{certs.map(([t, by]) => <li><b>{t}</b> <span>{by}</span></li>)}</ul></section>
+    </div>
+  </main>
+  <aside class="note" aria-label="About the PDF"><p>My phone number and CGPA are in the PDF.</p></aside>
+</Base>
+<script>
+  document.querySelector<HTMLButtonElement>('[data-paper]')!.onclick = () => print();
+  // The printed page leads back to wherever this site is online.
+  if (!/^(localhost|127\.|\[)/.test(location.hostname)) { const li = document.querySelector<HTMLElement>('[data-here]')!, a = li.querySelector('a')!; a.href = location.href.replace(/resume\/.*$/, ''); a.textContent = a.href.replace(/^https?:\/\/|\/$/g, ''); li.hidden = false; }
+</script>
+<style>
+  .bar{display:flex;justify-content:space-between;align-items:center;gap:1rem;max-width:calc(73.2rem + 2*var(--m));margin:0 auto;padding:.9rem var(--m)}
+  .home :global(svg){width:4.5rem;height:auto;overflow:visible}.bar p{display:flex;align-items:center;gap:1.4rem}
+  :global(html:not(.js)) [data-paper]{display:none}
+  .sheet{--num:15.4em;font-size:min(1rem,(100vw - 2*var(--m))/73.2);width:73.1em;   /* the same line breaks as the print */
+    margin:0 auto;padding:3.4em 3.4em 3em;background:#fff;--cut:2.2rem;clip-path:var(--facet);line-height:1.42}
+  .big{width:100%;height:auto;fill:var(--ink)}
+  .top{display:grid;grid-template-columns:1fr var(--num);gap:1.7em;align-items:end;margin-top:1.3em;padding-bottom:1.2em;border-bottom:1.5px solid var(--ink)}
+  h1{font-size:1.5em;font-weight:640;letter-spacing:-.03em;line-height:1.15;margin-bottom:.15em}.top p{max-width:43em}
+  ul{list-style:none}.top ul{font-size:.95em}.top li{line-height:1.6;white-space:nowrap}
+  a{text-decoration-color:color-mix(in srgb,currentColor 38%,transparent)}a:hover{text-decoration-color:currentColor}
+  h2{font-family:var(--serif);font-weight:400;font-size:1.75em;letter-spacing:-.025em;line-height:1.1;margin:.72em 0 .5em}
+  h3{font-size:1.1em;font-weight:640;letter-spacing:-.018em;line-height:1.25}
+  .at,.with,dt,.foot li span{color:var(--soft)}
+  article{display:grid;grid-template-columns:8.7em 1fr var(--num);gap:1.7em;align-items:start}article+article{margin-top:.92em}
+  img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;--cut:.75em;clip-path:var(--facet)}
+  .what h3,.what .at{display:inline}.what h3{margin-right:.45em}
+  .with{font-size:.94em}.go{margin-left:.6em;white-space:nowrap}.with a{color:var(--ink);font-weight:560;margin-right:.45em}.say{color:var(--ink)}
+  .won{font-size:.94em;line-height:1.35;color:var(--soft);max-width:14em}.won b{display:block;font-size:1.82em;font-weight:640;letter-spacing:-.04em;line-height:1.05;margin:-.04em 0 .16em;color:var(--ink);white-space:nowrap}
+  .more{display:grid;grid-template-columns:repeat(3,1fr);gap:2em;margin-top:1.25em}.more article{display:block;margin:0}.more h3,.more .at{display:inline}.more h3{margin-right:.45em}
+  .foot{display:grid;grid-template-columns:1.62fr .96fr 1.14fr 1.2fr;gap:2em;margin-top:1.2em;border-top:1.5px solid var(--ink)}
+  .foot h2{margin-top:.6em}.foot p+p{margin-top:.35em}.foot{font-size:.94em}
+  dl div+div,.foot li+li{margin-top:.24em}dt{display:inline}dt::after{content:': '}dd{display:inline}.foot b{display:block;font-weight:600}
+  .note{max-width:calc(73.2rem + 2*var(--m));margin:0 auto;padding:1rem var(--m) 3rem;font-size:var(--f-note);color:var(--soft)}
+  @media screen and (max-width:1080px){
+    .sheet{font-size:1rem;width:auto;margin:0 var(--m);padding:2.2em}.foot{grid-template-columns:1fr 1fr;gap:.6em 2.4em}.go{display:block;margin:0}
+  }
+  @media screen and (max-width:700px){
+    :global(html){background:var(--white)}
+    .sheet{margin:0;padding:1.4rem var(--m) 2rem;clip-path:none;background:none}
+    .top{grid-template-columns:1fr;gap:.6em}.top li a,.with a{display:inline-flex;align-items:center;min-height:2.75rem}.top ul{font-size:1em}.top li{line-height:1.3}
+    article{grid-template-columns:6.4em 1fr;gap:.7em 1.1em}article+article{margin-top:1.6em}.what{display:contents}.what>*{grid-column:1/-1}.what h3{grid-column:2;grid-row:1;margin:0}.what .at{grid-column:2;grid-row:1;margin-top:1.55em}
+    article>img{grid-row:1}.won{grid-column:1/-1;grid-row:2;max-width:none;font-size:1em}.won b{display:inline;font-size:1.4em;margin-right:.15em}
+    .go{display:flex;gap:1.3em}.with a{margin:0}
+    .more,.foot{grid-template-columns:1fr;gap:1em}.foot{gap:0;font-size:1em}
+  }
+  @media screen and (max-width:480px){.bar .btn{display:none}}
+  @page{size:A4;margin:0}
+  @media print{
+    :global(html),:global(body){background:#fff!important}
+    .bar,.note,.web,:global(.skip){display:none}
+    .sheet{width:210mm;height:297mm;font-size:8pt;padding:9.5mm 11.5mm 7mm;clip-path:none;margin:0;overflow:hidden;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  }
+</style>

@@ -1,0 +1,28 @@
+---
+/** SignalFailure: one late train and the five it holds up. The dotted lines are the replay in which it is sent to another platform. */
+import { H, W, Y, count, path, wait } from '../../covers/trains';
+const all = [...Array(count).keys()], [x0, y, x1] = wait();
+---
+<svg class="trains" viewBox={`0 0 ${W} ${H}`} style={`--k:${H / W}`} data-pic>
+  <g class="rails">{[0, 1, 2, 3, 4].map(s => <path d={`M${s > 1 ? 1000 : 585} ${Y(s)}H2000`} class:list={{ main: s === 2 }} />)}</g>
+  <g class="replay">{all.map(i => <path d={path(i, 0)} />)}</g>
+  <g class="held">{all.slice(1).map(i => <path d={path(i, 1)} pathLength="1" style={`--i:${i}`} />)}</g>
+  <path class="first" d={path(0, 1)} pathLength="1" />
+  <circle cx={x0} cy={y} r="17" /><circle cx={x1} cy={y} r="17" />
+  <text x={x0 - 42} y={y + 11} text-anchor="end">Vadodara</text>
+</svg>
+<style>
+  .trains{position:absolute;right:0;top:50%;height:min(100%,calc(var(--wide,100vw)*var(--k)));width:auto;aspect-ratio:1/var(--k);transform:translateY(-50%)}   /* its box keeps the drawing's own shape, so it can travel to the next page */
+  path{fill:none;stroke-linejoin:round;stroke-linecap:round}
+  .rails path{stroke:rgb(20 18 60 / .22);stroke-width:2}.rails .main{stroke:var(--ink);stroke-width:4}
+  .replay path{stroke:var(--blue);stroke-width:5;stroke-dasharray:1 15}
+  .held path{stroke:var(--ink);stroke-width:9}
+  .first{stroke:var(--red);stroke-width:20}
+  circle{fill:var(--white);stroke:var(--red);stroke-width:9;transition:opacity .2s .95s}circle:nth-of-type(2){transition-delay:1.25s}
+  text{font-family:var(--sans);font-weight:560;font-size:31px;letter-spacing:-.02em;fill:var(--ink)}
+  /* The morning runs once. The replay comes after it. */
+  :is(.held path,.first){stroke-dasharray:1;transition:stroke-dashoffset 1.9s cubic-bezier(.4,.15,.4,1),opacity .1s}.held path{transition-delay:calc(var(--i)*.09s)}
+  .replay{transition:opacity .7s 1.7s}
+  :global(.js [data-cover]:not(.go)) :is(.held path,.first){stroke-dashoffset:1;opacity:0}
+  :global(.js [data-cover]:not(.go)) :is(.replay,circle){opacity:0}
+</style>

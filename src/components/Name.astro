@@ -1,0 +1,15 @@
+---
+/** A word in the site's own letters (scripts/letters.ts). scripts/name.ts moves them. `wide` and `tall` are the shapes it is drawn in before the script runs. */
+import { word } from '../scripts/letters';
+const { text = 'ADARSH', wide = [1354, 251], tall = [350, 164] } = Astro.props as { text?: string; wide?: [number, number]; tall?: [number, number] };
+---
+<div class="name" aria-hidden="true" data-name data-text={text}>
+  <svg class="word" data-word viewBox={`0 0 ${wide.join(' ')}`} preserveAspectRatio="none">{word(text, ...wide).map(d => <path data-letter fill-rule="evenodd" d={d} />)}<path data-flood shape-rendering="crispEdges" /></svg>
+  <svg class="word tall" viewBox={`0 0 ${tall.join(' ')}`} preserveAspectRatio="none">{word(text, ...tall).map(d => <path fill-rule="evenodd" d={d} />)}</svg>
+</div>
+<style>
+  .name{user-select:none;-webkit-user-select:none}
+  .word{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:var(--word,var(--ink))}.tall{display:none}
+  :global(.js) .word:not([data-live]){visibility:hidden}
+  @media(max-width:820px){.word:not(.tall){display:none}.word.tall{display:block}:global(.js) .word.tall{display:none}:global(.js) .word:not(.tall){display:block}}
+</style>

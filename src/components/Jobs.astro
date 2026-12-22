@@ -1,0 +1,33 @@
+---
+/** The two internships: a picture of the work, what it was, two numbers and the certificate. */
+import { jobs } from '../data/jobs';
+import { keep } from '../data/site';
+import Pic from './Pic.astro';
+---
+<section class="jobs" id="experience" data-theme="paper" aria-labelledby="jobs-h">
+  <i class="edge" data-edge aria-hidden="true"></i>
+  <h2 class="t" id="jobs-h">Two internships <em>so far</em></h2>
+  <ol>{jobs.map(j => <li>
+    <div class="pic" data-cover><Pic k={j.pic} /></div>
+    <div class="text">
+      <h3>{j.role} <em class="v">{j.at}</em></h3>
+      <p class="s dim num">{j.when}</p>
+      <p class="what" set:html={keep(j.text)} />
+      <p class="go">{'link' in j && <a class="link" href={j.link[1]}>{j.link[0]}</a>}<button type="button" class="link" data-cert={j.cert}>See the certificate</button></p>
+    </div>
+    <dl>{j.nums.map(([n, t]) => <div><dt class="v">{n}</dt><dd>{t}</dd></div>)}</dl>
+  </li>)}</ol>
+</section>
+<style>
+  .jobs{position:relative;padding:var(--air) var(--m) 0;--edge:var(--paper)}
+  ol{list-style:none;padding:0;margin-top:clamp(2.2rem,6.4vh,4rem);display:grid;gap:clamp(3.2rem,9vh,5.6rem)}
+  li{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--g);align-items:center}
+  .pic{grid-column:1/span 5;aspect-ratio:3/2;overflow:hidden;--cut:clamp(1.1rem,1.8vw,2.2rem);clip-path:var(--facet)}
+  .text{grid-column:6/span 4;padding-left:clamp(.6rem,1.6vw,2rem)}
+  h3{font-size:var(--f-line);font-weight:610;letter-spacing:-.036em;line-height:1.08}h3 em{display:block;font-style:normal;font-weight:400;letter-spacing:-.024em;font-size:.86em;margin-top:.12em}
+  .num{margin-top:.55rem}.what{margin-top:.9rem;max-width:34em}
+  p.go{display:flex;flex-wrap:wrap;gap:.2rem 1.6rem;margin-top:.7rem}
+  dl{grid-column:10/-1;display:grid;gap:1.5rem;padding-left:clamp(.6rem,1.6vw,2rem)}dt{font-size:var(--f-big);line-height:.95;letter-spacing:-.04em}dd{margin-top:.35rem;max-width:12em;line-height:1.35}
+  @media(max-width:1080px){.text{grid-column:6/-1}dl{grid-column:6/-1;grid-template-columns:1fr 1fr;margin-top:1.6rem}dt{font-size:var(--f-num)}li{align-items:start}}
+  @media(max-width:640px){li{display:block}.text,dl{padding:0}.text{margin-top:1.5rem}dl{display:grid;grid-template-columns:1fr 1.3fr;gap:1.2rem;margin-top:1.4rem}}
+</style>

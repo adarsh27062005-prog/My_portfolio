@@ -1,0 +1,25 @@
+---
+/** The signature: the outline of the ink itself, traced from a photo by tools/signature.py. With `pen` it can be written: --p (0 to 1) says how much is there, uncovered along the pen's own way. The outline itself is in the page once, in the loader (Base.astro). */
+import sig from '../data/signature.json';
+const { class: cls = '', label = '', pen = '', ...rest } = Astro.props;
+const length = (d: string) => {
+  const n = d.match(/-?[\d.]+/g)!.map(Number); let [x, y] = n, L = 0;
+  for (let i = 2; i < n.length; i += 6) {
+    const [a, b, c, e, f, g] = n.slice(i, i + 6); let px = x, py = y;
+    for (let k = 1; k <= 24; k++) { const t = k / 24, u = 1 - t, qx = u * u * u * x + 3 * u * u * t * a + 3 * u * t * t * c + t * t * t * f, qy = u * u * u * y + 3 * u * u * t * b + 3 * u * t * t * e + t * t * t * g; L += Math.hypot(qx - px, qy - py); px = qx; py = qy; }
+    x = f; y = g;
+  }
+  return L;
+};
+const len = sig.pen.map(length), all = len.reduce((a, b) => a + b); let run = 0;
+const [x, y, w, h] = sig.viewBox.split(' '), strokes = sig.pen.map((d, i) => { const s = run / all; run += len[i]; return { d, w: sig.wide[i], s: s.toFixed(4), n: (all / len[i]).toFixed(3) }; });
+---
+<svg class={`sign ${cls}`} viewBox={sig.viewBox} fill="currentColor" role={label ? 'img' : undefined} aria-label={label || undefined} aria-hidden={label ? undefined : 'true'} {...rest}>
+  {pen && <mask id={`pen-${pen}`} maskUnits="userSpaceOnUse" x={x} y={y} width={w} height={h} fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">{strokes.map(p => <path d={p.d} stroke-width={p.w} pathLength="1" style={`--s:${p.s};--n:${p.n}`} />)}<rect class="dry" x={x} y={y} width={w} height={h} fill="#fff" stroke="none" /></mask>}
+  {pen === 'load' && <defs><path id="ink" fill-rule="evenodd" d={sig.d} /></defs>}
+  <use href="#ink" mask={pen ? `url(#pen-${pen})` : undefined} />
+</svg>
+<style>
+  .sign mask path{stroke-dasharray:1.03 3;stroke-dashoffset:calc(1.03*(1 - clamp(0,(var(--p,1) - var(--s))*var(--n),1)))}
+  .dry{opacity:clamp(0,(var(--p,1) - .97)*40,1)}   /* once it is written, all of it shows */
+</style>

@@ -1,0 +1,36 @@
+---
+/** The close. A plain way to write, and under it the name grows out of the foot of the page. */
+import { me } from '../data/site';
+import Name from './Name.astro';
+import Sign from './Sign.astro';
+const [who, host] = me.email.split('@');
+---
+<section class="end" id="contact" data-theme="ink" data-end aria-labelledby="end-h">
+  <i class="edge" data-edge aria-hidden="true"></i>
+  <div class="top">
+    <h2 class="t" id="end-h">Open to internships now <em>and full-time from 2028</em></h2>
+    <Sign class="mark" pen="end" data-mark />
+  </div>
+  <a class="mail" href={`mailto:${me.email}`}><b>{who}</b><span class="v">@{host}</span></a>
+  <p class="ways"><button class="btn" type="button" data-copy={me.email}>Copy the address</button><a class="btn" href={me.page}>Read my résumé</a><a class="link" href={me.linkedin} target="_blank" rel="noopener">LinkedIn</a><a class="link" href={me.github} target="_blank" rel="noopener">GitHub</a></p>
+  <Name />
+</section>
+<style>
+  .end{position:relative;z-index:7;--edge:var(--ink);padding:var(--air) var(--m) clamp(1.4rem,3vh,2.4rem);--word:var(--white);overflow-x:clip}
+  .top{display:flex;justify-content:space-between;align-items:flex-start;gap:2rem}
+  .top :global(.mark){color:var(--red);width:min(18vw,18.5rem);height:auto;overflow:visible;margin:-1.4rem 1vw 0 0;--p:1}
+  :global(.js) .top :global(.mark:not(.on)){--p:0}.top :global(.mark.on){transition:--p 2.1s cubic-bezier(.45,.05,.35,1) .25s}
+  .mail{position:relative;display:inline-block;margin-top:clamp(1.8rem,6vh,4rem);font-size:min(6.35vw,13svh);line-height:1.1;letter-spacing:-.045em;text-decoration:none;white-space:nowrap}
+  .mail b{font-weight:560}.mail .v{font-size:1.09em;letter-spacing:-.03em}
+  .mail::after{content:'';position:absolute;left:0;right:0;bottom:-.02em;height:.05em;background:var(--red);transform:scaleX(0);transform-origin:0 50%;transition:transform .8s var(--out)}
+  @media(hover:hover){.mail:hover::after{transform:none}}.mail:focus-visible::after{transform:none}
+  .ways{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem .9rem;margin-top:clamp(1.4rem,4vh,2.4rem)}.ways .link{margin-left:.8rem}
+  .end :global(.name){position:relative;height:min(18.6vw,46svh);margin-top:clamp(3rem,9vh,6.5rem)}
+  @media(max-width:820px){
+    .top{display:block}.top :global(.mark){width:46vw;margin:1.6rem 0 0}
+    .mail{display:block;font-size:min(11vw,3.6rem);line-height:1.02;margin-top:2.2rem}.mail :is(b,.v){display:block}
+    .ways{display:grid;grid-template-columns:repeat(2,max-content);gap:.7rem .6rem}.ways .btn{padding-inline:min(1.25rem,3.6vw);justify-content:center}.ways .link{margin:0;justify-self:start}
+  }
+  @media(max-width:820px){.end :global(.name){height:44vw}}
+  @media(max-width:349px){.ways{grid-template-columns:1fr}.ways .btn{justify-self:start;padding-inline:1.25rem}}
+</style>

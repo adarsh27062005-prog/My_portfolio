@@ -1,0 +1,18 @@
+---
+/** Every poster picture alone, 900 by 600, framed on what matters. Not part of the site: tools/posters/shoot.py copies this file into src/pages/lab while it takes the pictures. */
+import Base from '../../layouts/Base.astro';
+import Cover from '../../components/Cover.astro';
+import Pic from '../../components/Pic.astro';
+import { more } from '../../covers/more';
+import { work } from '../../data/work';
+---
+<Base title="posters" description="posters"><main>{work.map(w => <section class={`c ${w.k}`} data-theme={w.room} id={w.k}><Cover k={w.k} first /></section>)}{Object.keys(more).map(k => <section class="c" id={k}><Pic k={k} /></section>)}</main></Base>
+<style>
+  main{display:block}.c{position:relative;width:900px;height:600px;overflow:hidden;--H:600px;--wide:900px}.c[data-theme=paper]{background:var(--paper)}
+  .retino{--size:660px;--x:50%;--y:50%}
+  .ifdcs :global(.cover){inset:auto;width:1500px;height:1000px;left:-560px;top:-210px}
+  .anomaly{--fs:66px;--x:-222px;--y:-196px}
+  .curio :global(.cover){inset:auto;width:1200px;height:750px;left:-240px;top:-62px}
+  .rail :global(.cover){inset:auto;width:1180px;height:738px;left:-284px;top:-70px}.rail{--wide:1180px}.rail :global(text){display:none}
+  .casefile{--x:120px;--y:-40px;--h:830px}
+</style>

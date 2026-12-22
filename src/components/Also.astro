@@ -1,0 +1,37 @@
+---
+/** Three projects beside the six. Each has its own drawing, and under a mouse the app's real first screen slides over it. */
+import Pic from './Pic.astro';
+const items = [
+  { k: 'curio2', n: 'Curio 2.0', t: 'The next Curio builds 3D worlds. Type a topic and walk through it with a narrator beside you.', d: 'December 2026', l: [['Step inside', 'https://curio2-0.vercel.app'], ['Read the code', 'https://github.com/adarsh27062005-prog/Curio2.0']] },
+  { k: 'evaluator', n: 'Submission Evaluator', t: 'Checks a class’s Docker Hub submissions for the faculty and writes the Excel report. All 98 tests pass.', d: 'November 2026', l: [['See the demo', 'https://adarsh27062005-prog.github.io/docker-automation-faculty-toolkit/'], ['Read the code', 'https://github.com/adarsh27062005-prog/docker-automation-faculty-toolkit']] },
+  { k: 'analytics', n: 'AI Analytics Platform', t: 'Upload a CSV and get KPIs, forecasts, anomaly flags and a PDF report, plus a chat that answers questions about your data.', d: 'May 2026', l: [['Open the app', 'https://ai-analytics-platform-ten.vercel.app/'], ['Read the code', 'https://github.com/adarsh27062005-prog/ai-analytics-platform']] },
+];
+---
+<section class="also" id="also" data-theme="paper" aria-labelledby="also-h">
+  <h2 class="t" id="also-h">Three more <em>you can open</em></h2>
+  <ul data-doors>{items.map(i => <li>
+    <a class="door" href={i.l[0][1]} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="drawn" data-cover><Pic k={i.k} /></span><span class="real"><img class={i.k} src={`/img/apps/${i.k}.webp`} width="1440" height="900" alt="" loading="lazy" /></span></a>
+    <h3 class="v">{i.n}</h3>
+    <p class="what">{i.t} <span class="dim">{i.d}.</span></p>
+    <p class="go">{i.l.map(([t, h], k) => <a class={k ? 'link' : 'btn'} href={h} target="_blank" rel="noopener">{t}<span class="sr"> ({i.n}, opens in a new tab)</span></a>)}</p>
+  </li>)}</ul>
+</section>
+<style>
+  .also{position:relative;overflow-x:clip;padding:var(--air) var(--m)}
+  ul{list-style:none;padding:0;margin-top:clamp(2.2rem,6vh,4rem);display:grid;gap:3.6rem}
+  li{display:flex;flex-direction:column}
+  .door{display:block;position:relative;aspect-ratio:3/2;overflow:hidden;--cut:clamp(1.1rem,1.8vw,2.2rem);clip-path:var(--facet)}.drawn{position:absolute;inset:0}
+  h3{font-size:var(--f-line);line-height:1.05;margin-top:1.3rem}.what{margin-top:.7rem;max-width:34em}
+  p.go{display:flex;flex-wrap:wrap;align-items:center;gap:.2rem 1.4rem;margin-top:auto;padding-top:1.2rem}
+  .real{display:none}
+  /* The screen comes up along the page's slant. */
+  @media(hover:hover) and (pointer:fine){
+    .real{display:block;position:absolute;inset:0;clip-path:polygon(0 116%,100% 100%,100% 117%,0 117%);transition:clip-path .75s var(--out)}.real img{width:100%;height:100%;object-fit:cover;object-position:50% 0;transform:translateY(12%);transition:transform .75s var(--out)}
+    li:is(:hover,:focus-within) .real{clip-path:polygon(0 0,100% -16%,100% 101%,0 101%)}li:is(:hover,:focus-within) .real img{transform:none}
+    .real .evaluator{transform-origin:50% 100%;transform:translateY(12%) scale(1.13)}li:is(:hover,:focus-within) .real .evaluator{transform:scale(1.13)}   /* without the banner of the demo */
+  }
+  @media(min-width:641px) and (max-width:820px){ul{gap:2.6rem}li{display:grid;grid-template-columns:5fr 7fr;grid-template-rows:auto auto 1fr;column-gap:calc(var(--g) + 1rem)}.door{grid-row:1/span 3;align-self:start}h3{margin-top:0}p.go{margin-top:0}}
+  @media(min-width:821px){.t :global(em){display:inline}ul{grid-template-columns:repeat(3,1fr);gap:clamp(1.4rem,2.6vw,3rem)}}
+  /* The trophy opens over the end of this section, so leave time to use the links first. */
+  @media(min-width:821px) and (min-height:560px) and (prefers-reduced-motion:no-preference){:global(.js) .also{padding-bottom:calc(var(--air) + 5svh)}}
+</style>

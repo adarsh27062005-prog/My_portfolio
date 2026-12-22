@@ -1,0 +1,28 @@
+---
+/** One morning on five stations. Take back one decision and replay it. */
+import Fig from './Fig.astro';
+const { f } = Astro.props, agents = ['Turnout integrity', 'Platform allocation', 'Signal priority', 'Crew scheduling', 'Passenger rebooking'];   // the five agents in turn order
+---
+<Fig f={f} name="rail">
+  <div slot="side">
+    <div class="picks" role="group" aria-label="Replay without one decision">{agents.map((n, i) => <button type="button" data-i={i} aria-pressed="false">{n}</button>)}</div>
+    <p class="verdict v" aria-live="polite" data-verdict>Six trains, one pileup. Which decision caused it?</p>
+  </div>
+  <figure>
+    <svg class="chart" viewBox="0 0 1200 660" data-chart role="img" aria-label="Six trains drawn as lines across five stations over time. After one platform decision at Vadodara the lines bunch into a pileup."></svg>
+    <figcaption class="s dim">Each line is one train crossing five stations, with time running to the right. A flat stretch is a train standing still. Train 12658 and the two marks come from the project’s own run, and I drew the other trains to match it.</figcaption>
+  </figure>
+</Fig>
+<style>
+  .picks{display:grid;gap:.35rem;margin-top:clamp(1.3rem,3.6vh,2.2rem);max-width:19rem}
+  .picks button{position:relative;isolation:isolate;min-height:2.9rem;padding:0 1.1rem;font-weight:540;transition:color .2s}
+  .picks button::before{content:'';position:absolute;inset:0;z-index:-1;--cut:.65rem;clip-path:var(--facet);background:var(--paper);transition:background .2s}
+  .picks [aria-pressed=true]{color:var(--white)}.picks [aria-pressed=true]::before{background:var(--ink)}.picks [data-true][aria-pressed=true]::before{background:#D90045}
+  @media(hover:hover){.picks button:not([aria-pressed=true]):hover::before{background:#D7DCE8}}
+  .verdict{margin-top:1.3rem;font-size:var(--f-tell);line-height:1.16;min-height:4.8em;max-width:16em}
+  figure{margin:0;padding:var(--in)}.chart{width:100%;height:auto;overflow:visible;font-family:var(--sans);font-weight:520;font-size:19px}
+  figcaption{margin-top:1.1rem;max-width:46em}
+  :global(html:not(.js)) :is(.picks,.verdict,.chart){display:none}
+  @media(max-width:980px),(max-aspect-ratio:1/1){.picks{max-width:none;grid-template-columns:1fr 1fr}.verdict{min-height:3.6em;max-width:none}figure{padding-top:0}}
+  @media(max-width:560px){.picks{grid-template-columns:1fr}.chart{font-size:24px}}
+</style>
