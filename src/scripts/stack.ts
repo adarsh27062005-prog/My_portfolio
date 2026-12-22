@@ -1,7 +1,7 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { at } from '../data/stack';
-import { moment, tabbed, whenPinned, wipe } from './stage';
+import { moment, tabbed, whenPinned, wipe, withPicture } from './stage';
 
 const span = (p: number, a: number, b: number) => Math.min(1, Math.max(0, (p - a) / (b - a)));
 
@@ -10,7 +10,7 @@ export function stackScene(reduced: boolean) {
   const root = document.querySelector<HTMLElement>('[data-stack]'); if (!root) return;
   const $ = <T extends HTMLElement>(s: string, r: ParentNode = root) => r.querySelector<T>(s)!, $$ = <T extends HTMLElement>(s: string, r: ParentNode = root) => [...r.querySelectorAll<T>(s)];
   const stage = $('[data-stage]'), slabs = $$('[data-slab]'), faces = slabs.map(s => $('[data-face]', s)), tools = $$<HTMLButtonElement>('.tool'), name = $('[data-tool]'), where = $('[data-where]'), N = slabs.length;
-  let live = false;
+  let live = false; slabs.forEach((s, i) => withPicture($<HTMLImageElement>('img', s), faces[i]));
   const pick = (t: HTMLButtonElement) => {
     if (t.getAttribute('aria-pressed') === 'true') return; tools.forEach(x => x.setAttribute('aria-pressed', String(x === t)));
     if (!live) { $$('.uses li').forEach(l => l.toggleAttribute('data-on', false)); const s = slabs.find(x => x.contains(t))!; $$('.uses li', s)[$$('.tool', s).indexOf(t)].toggleAttribute('data-on', true); return; }

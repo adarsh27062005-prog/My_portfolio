@@ -115,3 +115,4 @@ html:not(.js) [data-copy]{display:none}html:not(.js) .nav{position:absolute}
 ::view-transition-new(go){animation:page .6s var(--out) .4s both}::view-transition-group(line){animation-duration:.5s}
 .back::view-transition-old(root){z-index:2;animation:page .7s var(--io) reverse both}.back::view-transition-new(root){animation:none}   /* going back lets the page fall away again */
 ::view-transition-group(nav){z-index:5}
+[data-bare]{opacity:0!important}   /* waits for its picture: withPicture in stage.ts */

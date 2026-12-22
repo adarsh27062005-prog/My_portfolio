@@ -29,3 +29,9 @@ export const wipe = (els: (HTMLElement | SVGElement)[], ...props: string[]) => e
 
 /** Is this element on the screen right now? A figure that plays by itself asks before every frame, so nothing works on out of sight. */
 export function inView(el: Element) { const at = { on: true }; new IntersectionObserver(([e]) => { at.on = e.isIntersecting; }).observe(el); return at; }
+
+/** What lies on a picture stays unseen until the picture is there. On a slow line it would float in empty space. */
+export const withPicture = (img: HTMLImageElement, on: HTMLElement) => {
+  if (img.complete) return; const show = () => on.removeAttribute('data-bare'); on.setAttribute('data-bare', '');
+  img.addEventListener('load', show, { once: true }); img.addEventListener('error', show, { once: true });
+};

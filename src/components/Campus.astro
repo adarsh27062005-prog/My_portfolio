@@ -32,7 +32,7 @@ const P = '/img/events/', W = { team: '(max-width: 760px) 92vw, 38vw', side: '(m
   /* Columns in the photos' own proportions, so both always have the same height. The close one stands on the outside. */
   .pics{grid-column:1/span 7;grid-row:1/span 2;align-self:center;display:grid;grid-template-columns:var(--a) var(--b);gap:clamp(.7rem,1.1vw,1.2rem)}
   li:nth-child(even) .pics{grid-column:6/-1;grid-template-columns:var(--b) var(--a)}li:nth-child(even) .side{order:2}
-  .ph{position:relative;display:block;min-width:0;overflow:hidden;cursor:zoom-in;clip-path:var(--facet);--cut:clamp(.9rem,1.4vw,1.7rem)}
+  .ph{position:relative;display:block;min-width:0;overflow:hidden;cursor:zoom-in;background:#D5DAE6;clip-path:var(--facet);--cut:clamp(.9rem,1.4vw,1.7rem)}
   .ph img{display:block;width:100%;height:auto}.wide{display:block;transform-origin:0 0}.side img,.wide img{transition:transform .9s var(--out)}
   @media(hover:hover){.ph:hover img{transform:scale(1.035)}}
   .ph:focus-visible{clip-path:none}
