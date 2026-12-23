@@ -7,7 +7,7 @@ import { certs, council, intro, jobs, more, projects, skills, study, type Row } 
 import { word } from '../scripts/letters';
 const parts: [string, Row[]][] = [['Experience', jobs], ['Projects', projects]], W = 1880, H = 164, name = (r: Row) => r.pic.includes('anomaly') ? 'Anomaly Intelligence' : r.t;
 ---
-<Base title="Résumé of Adarsh S, data science student" description="One page: two internships, eight projects with their results, skills, studies and certificates." path="/resume/" image="/img/og/resume.jpg" alt="The top of the résumé: the name in large letters, two internships and their results">
+<Base title="Résumé of Adarsh S, data science student" description="One page: two internships, eight projects with their results, skills, studies and certificates." path="/resume/">
   <header class="bar">
     <a class="home" href="/" aria-label="Adarsh S, front page"><Sign /></a>
     <p><button class="btn" type="button" data-paper>Print this page</button><a class="link" href={me.resume} target="_blank" rel="noopener">Full résumé (PDF)</a></p>

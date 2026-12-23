@@ -4,7 +4,8 @@ import { me } from '../data/site';
 import Sign from '../components/Sign.astro';
 const { title = `${me.name}, data science and explainable AI`, description = me.description, path = '/', front = false, image = '', alt = '' } = Astro.props;
 const at = (p: string) => new URL(import.meta.env.BASE_URL.replace(/\/$/, '') + p, Astro.site ?? Astro.url.origin).href, url = at(path);   // full addresses, for search engines and share previews
-const ld = { '@context': 'https://schema.org', '@type': 'ProfilePage', mainEntity: { '@type': 'Person', name: me.name, url: at('/'), image: at('/img/og.jpg'), jobTitle: 'Data science student', email: `mailto:${me.email}`, address: { '@type': 'PostalAddress', addressLocality: 'Coimbatore', addressRegion: 'Tamil Nadu', addressCountry: 'IN' }, affiliation: { '@type': 'CollegeOrUniversity', name: 'Amrita Vishwa Vidyapeetham' }, knowsAbout: ['Explainable AI', 'Machine learning', 'Agentic AI', 'Data analytics'], sameAs: [me.linkedin, me.github] } };
+const ld = { '@context': 'https://schema.org', '@type': 'ProfilePage', mainEntity: { '@type': 'Person', name: me.name, url: at('/'), jobTitle: 'Data science student', email: `mailto:${me.email}`, address: { '@type': 'PostalAddress', addressLocality: 'Coimbatore', addressRegion: 'Tamil Nadu', addressCountry: 'IN' }, affiliation: { '@type': 'CollegeOrUniversity', name: 'Amrita Vishwa Vidyapeetham' }, knowsAbout: ['Explainable AI', 'Machine learning', 'Agentic AI', 'Data analytics'], sameAs: [me.linkedin, me.github] } };
+// A shared link shows only a small A, never the portrait. Without any picture named here, some apps would pick one from the page.
 ---
 <!doctype html>
 <html lang="en" data-front={front ? '' : undefined}>
@@ -12,7 +13,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'ProfilePage', mainEntit
 <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>{title}</title><meta name="description" content={description} /><link rel="canonical" href={url} />
 <meta name="theme-color" content="#E9ECF1" /><meta name="author" content={me.name} />
-<meta property="og:type" content="profile" /><meta property="og:title" content={title} /><meta property="og:description" content={description} /><meta property="og:url" content={url} /><meta property="og:image" content={at(image || '/img/og.jpg')} /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content={alt || 'Adarsh S, data science student in Coimbatore, with the name drawn in large letters'} /><meta name="twitter:card" content="summary_large_image" />
+<meta property="og:type" content="profile" /><meta property="og:title" content={title} /><meta property="og:description" content={description} /><meta property="og:url" content={url} /><meta property="og:image" content={at(image || '/img/link.png')} /><meta property="og:image:width" content={image ? '1200' : '200'} /><meta property="og:image:height" content={image ? '630' : '200'} /><meta property="og:image:alt" content={image ? alt : 'The letter A'} /><meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" /><link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="preload" href="/fonts/portfolio-sans.woff2" as="font" type="font/woff2" crossorigin /><link rel="preload" href="/fonts/playfair.woff2" as="font" type="font/woff2" crossorigin />
 <script is:inline>
