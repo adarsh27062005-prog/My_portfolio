@@ -38,7 +38,7 @@ const parts: [string, Row[]][] = [['Experience', jobs], ['Projects', projects]],
       <section><h2>Certificates</h2><ul>{certs.map(([t, by]) => <li><b>{t}</b> <span>{by}</span></li>)}</ul></section>
     </div>
   </main>
-  <aside class="note" aria-label="About the PDF"><p>My phone number and CGPA are in the PDF.</p></aside>
+  <aside class="note" aria-label="About the PDF"><p>My phone number is in the PDF.</p></aside>
 </Base>
 <script>
   document.querySelector<HTMLButtonElement>('[data-paper]')!.onclick = () => print();

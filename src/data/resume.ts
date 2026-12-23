@@ -1,4 +1,4 @@
-/** The one-page résumé at /resume/. The facts are those of the PDF in shorter words. Phone number and CGPA stay in the PDF. */
+/** The one-page résumé at /resume/. The facts are those of the PDF in shorter words. The phone number stays in the PDF. */
 export type Row = { pic: string; t: string; at: string; when: string; text: string; tools: string; num: string; of: string; links?: [string, string][]; page?: string };
 
 export const intro = 'The models and agents I build show the evidence behind an answer. I’m in the fourth year of an integrated MSc, open to internships now and to full-time work from 2028.';
