@@ -40,7 +40,6 @@ Every push to `main` builds the site again and puts it online.
 pip install opencv-python scipy pillow playwright
 python tools/portrait.py "D:/path/photo.jpg" --out look    # look/proof.jpg shows the result first
 python tools/portrait.py "D:/path/photo.jpg"               # puts it on the page
-python tools/share.py                                      # redoes the pictures for shared links (needs npm run dev)
 ```
 
 It cuts the person out, puts the head where the page expects it, completes cropped shoulders and turns the picture black and white, all on your computer. A plain light wall that isn't the colour of your shirt, from the chest up, eyes to the camera and 1500 px or taller works best. `--zoom`, `--right` and `--down` nudge the head. `--plain-strap` takes the lettering off a lanyard.
@@ -73,7 +72,7 @@ Astro (static) and TypeScript. GSAP ScrollTrigger drives the scroll scenes, Leni
 | `src/scripts/stage.ts` | what pinned scenes share: on and off with the CSS, and the Tab key |
 | `src/scripts/zoom.ts` | the viewer for photos and certificates |
 | `tools/rooms.py` | photographs the models for phones without graphics, for reduced motion and for shared links |
-| `tools/events.py`, `share.py`, `trophy.py` | crops of the event photos, pictures for shared links, the trophy |
+| `tools/events.py`, `trophy.py` | crops of the event photos, the trophy |
 
 `DESIGN.md` has the colours, the type scale, the layout rules and the speed rules.
 
