@@ -7,16 +7,16 @@ const { k } = Astro.props as { k: string };
 <style>
   svg{display:block;width:100%;height:100%}
   svg :global(.look){transform:translate(calc(var(--ex,8px)*.24),calc(var(--ey,-9px)*.24));transition:transform .18s var(--out)}
-  svg :global(:is(.crane,.fan,.spike,.spot,.drop,.guide,.fall,.glass,.cell)){transition:transform var(--t0,1s) var(--late,0s) var(--out)}
+  svg :global(:is(.crane,.fan,.spike,.spot,.step,.guide,.fall,.glass,.cell)){transition:transform var(--t0,1s) var(--late,0s) var(--out)}
   /* The crane lowers its container, and the checked ones get their ticks. */
   svg :global(.crane){--t0:1.7s}svg :global(.tick){transition:visibility 0s calc(var(--i)*55ms)}
   :global(.js [data-cover]:not(.go)) :global(.crane){transform:translateY(-215px)}:global(.js [data-cover]:not(.go)) :global(.tick){visibility:hidden}
   /* The forecast opens, then the odd value shoots up. */
   svg :global(.fan){transform-origin:408px 236px;--t0:1.3s}svg :global(.spike){transform-origin:245px 324px;--late:.5s;--t0:.7s}svg :global(.spot){--late:.5s;--t0:.7s}
   :global(.js [data-cover]:not(.go)) :global(.fan){transform:scaleY(.02)}:global(.js [data-cover]:not(.go)) :global(.spike){transform:scaleY(0)}:global(.js [data-cover]:not(.go)) :global(.spot){transform:translateY(270px)}
-  /* The volcano goes off and the guide hops. */
-  svg :global(.drop){transform-origin:404px 146px;--late:calc(var(--i)*60ms);--t0:.9s}svg :global(.lava path){transition:stroke-dashoffset .9s var(--out)}svg :global(.guide){--late:.2s;--t0:.6s}
-  :global(.js [data-cover]:not(.go)) :global(.drop){transform:scale(0)}:global(.js [data-cover]:not(.go)) :global(.lava path){stroke-dashoffset:1}:global(.js [data-cover]:not(.go)) :global(.guide){transform:translateY(-46px)}
+  /* The footprints come one after the other, up to the door. */
+  svg :global(.step){--late:calc(.25s + var(--i)*130ms);--t0:.35s}svg :global(.guide){--late:.2s;--t0:.6s}
+  :global(.js [data-cover]:not(.go)) :global(.step){transform:scale(0)}:global(.js [data-cover]:not(.go)) :global(.guide){transform:translateY(-46px)}
   /* The squares fall into their columns. */
   svg :global(.fall){transform-box:fill-box;transform-origin:center;--late:calc(var(--c)*22ms + var(--k)*40ms);--t0:.8s}
   :global(.js [data-cover]:not(.go)) :global(.fall){transform:translateY(var(--y)) rotate(var(--t))}

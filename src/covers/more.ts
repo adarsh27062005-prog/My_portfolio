@@ -35,17 +35,18 @@ const analytics = (() => {
     P(`M-4 480V${y[0]}${y.map((v, i) => `L${n(x(i))} ${v}`).join('')}V480Z`, INK) + C(end, top, 15, INK) + C(end, top, 6.500, WHITE);
 })();
 
-/** The topic is a volcano, cut open, and the guide is already standing on it. */
+/** The Footprints Case: bare feet cross the snow to the inn, and nobody is in them. Curio is already on the trail. */
 const curio2 = (() => {
-  const cone = (k: number, c: string) => { const w = 392 * k, t = 46 * k, h = 346 * (1 - (1 - k) * .72), cx = 404; return P(`M${n(cx - w)} 484C${n(cx - w * .5)} ${n(484 - h * .22)} ${n(cx - t * 1.9)} ${n(484 - h * .7)} ${n(cx - t)} ${n(484 - h)}H${n(cx + t)}C${n(cx + t * 1.9)} ${n(484 - h * .7)} ${n(cx + w * .5)} ${n(484 - h * .22)} ${n(cx + w)} 484Z`, c); };
-  const r = chance(41), stars = each(34, () => { const x = r() * 720, y = r() * 330; return Math.abs(x - 404) < 130 || (x < 210 && y > 270) ? '' : C(x, y, 1.4 + r() * 1.8, WHITE); });
-  const drops = [[-164, 74, 16], [-108, 22, 11], [-52, 44, 10], [30, 12, 13], [96, 36, 17], [158, 92, 12], [-160, 254, 10], [-186, 222, 7]];
-  return R(0, 0, 720, 480, INK) + stars + cone(1, BLUE) + cone(.84, WHITE) + cone(.68, SKY) + cone(.52, WHITE) + cone(.36, MIST) +
-    // The magma: a chamber with facets, one way up and two that end on the way
-    P('M196 484L262 424L352 396L470 390L560 428L618 484Z', RED) + P('M262 424L352 396L384 428L306 446Z', ROSE) + P('M470 390L560 428L496 442L440 418Z', WINE) +
-    S('M404 412L392 344L416 268L402 200L404 150', RED, 21) + S('M393 340L330 304L272 288', RED, 11) + S('M414 276L458 250', RED, 11) + P('M358 138H450L438 160L404 170L370 160Z', RED) +
-    `<g class="lava">${[[-164, 74], [-52, 44], [30, 12], [158, 92]].map(([x, y]) => S(`M404 142Q${404 + x * .62} ${y - 34} ${404 + x} ${y}`, RED, 9, 'pathLength="1" stroke-dasharray="1 1.2"')).join('')}${drops.map(([x, y, s], i) => C(404 + x, y, s, i % 3 === 1 ? ROSE : RED, `class="drop" style="--i:${i}"`)).join('')}</g>` +
-    F(22, 400, 190, 20, 9, WHITE) + `<g class="guide">${hero(104, 400, 2.3, BLUE)}</g>`;
+  const r = chance(41), snow = each(46, () => { const x = r() * 720, y = r() * 300; return C(x, y, 1.4 + r() * 2.2, WHITE); });
+  const pane = (x: number, y: number, w: number, h: number) => R(x, y, w, h, WHITE) + R(x + w / 2 - 2, y, 4, h, INK) + R(x, y + h / 2 - 2, w, 4, INK);
+  const tower = R(96, 118, 74, 230, DEEP) + P('M90 124L133 38L176 124Z', DEEP) + R(124, 156, 18, 34, SKY);
+  const far = R(170, 236, 150, 120, SEA) + P('M154 246L200 178H300L338 246Z', PALE) + pane(196, 268, 34, 36);
+  const inn = R(330, 188, 330, 172, BLUE) + P('M308 204L372 96H618L684 204Z', WHITE) + P('M372 96L420 204H308Z', PALE) + R(560, 62, 34, 62, WINE) + P('M554 66L560 50H594L600 66Z', WHITE) + pane(366, 232, 52, 54) + pane(576, 232, 52, 54) + F(462, 230, 74, 130, 12, INK) + F(470, 238, 58, 122, 10, RED) + C(518, 302, 4.5, WHITE);
+  /** A bare foot from above: the sole, the heel and five toes */
+  const foot = (x: number, y: number, s: number, t: number, side: number, i: number) => `<g transform="translate(${n(x)} ${n(y)}) rotate(${t}) scale(${n(s * side)} ${n(s * .72)})"><g class="step" style="--i:${i}">${P('M-9 -8C-10 -20 9 -22 10 -9C10 0 5 4 5 12C6 24 -7 25 -7 13C-7 4 -9 1 -9 -8Z', RED)}${[[-8, -24, 4.4], [-1.5, -28, 3.6], [4, -27.500, 3.1], [8.500, -24.500, 2.700], [12, -20, 2.400]].map(([a, b, c]) => C(a, b, c, RED)).join('')}</g></g>`;
+  // Left, right, left: each step a little shorter than the one before
+  const way = [0, .2, .385, .555, .71, .85].map((t, i) => { const k = 1.3 - t * .78, o = (i % 2 ? 15 : -15) * k; return [252 + 236 * t + o * .5, 456 - 88 * t + o * .72, k, 62 - t * 22]; });
+  return R(0, 0, 720, 480, INK) + tower + far + inn + P('M-4 356C120 334 230 344 330 354S600 356 724 340V484H-4Z', WHITE) + P('M-4 424C70 398 150 404 214 440L236 484H-4Z', PALE) + snow + way.map(([x, y, s, t], i) => foot(x, y, s, t, i % 2 ? 1 : -1, i)).join('') + `<g class="guide">${hero(112, 432, 2.3, BLUE)}</g>`;
 })();
 
 /** Loose squares fall into a tidy stacked chart, one colour for each of the three data sets. */

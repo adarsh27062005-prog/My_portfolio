@@ -2,13 +2,13 @@
 /** Three projects beside the six. Each has its own drawing, and under a mouse the app's real first screen slides over it. */
 import Pic from './Pic.astro';
 const items = [
-  { k: 'curio2', n: 'Curio 2.0', t: 'The next Curio builds 3D worlds. Type a topic and walk through it with a narrator beside you.', d: 'December 2026', l: [['Step inside', 'https://curio2-0.vercel.app'], ['Read the code', 'https://github.com/adarsh27062005-prog/Curio2.0']] },
+  { k: 'curio2', n: 'Curio 2.0', t: 'CBSE Class 10 chapters as games you walk through in 3D: a detective case for English, a heist for Maths, a night fair for Science.', d: 'In private testing, December 2026', l: [['Read the code', 'https://github.com/adarsh27062005-prog/My_edtech_Project']] },
   { k: 'evaluator', n: 'Submission Evaluator', t: 'Checks a class’s Docker Hub submissions for the faculty and writes the Excel report. All 98 tests pass.', d: 'November 2026', l: [['See the demo', 'https://adarsh27062005-prog.github.io/docker-automation-faculty-toolkit/'], ['Read the code', 'https://github.com/adarsh27062005-prog/docker-automation-faculty-toolkit']] },
   { k: 'analytics', n: 'AI Analytics Platform', t: 'Upload a CSV and get KPIs, forecasts, anomaly flags and a PDF report, plus a chat that answers questions about your data.', d: 'May 2026', l: [['Open the app', 'https://ai-analytics-platform-ten.vercel.app/'], ['Read the code', 'https://github.com/adarsh27062005-prog/ai-analytics-platform']] },
 ];
 ---
 <section class="also" id="also" data-theme="paper" aria-labelledby="also-h">
-  <h2 class="t" id="also-h">Three more <em>you can open</em></h2>
+  <h2 class="t" id="also-h">Three more <em>projects</em></h2>
   <ul data-doors>{items.map(i => <li>
     <a class="door" href={i.l[0][1]} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="drawn" data-cover><Pic k={i.k} /></span><span class="real"><img class={i.k} src={`/img/apps/${i.k}.webp`} width="1440" height="900" alt="" loading="lazy" /></span></a>
     <h3 class="v">{i.n}</h3>

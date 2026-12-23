@@ -8,7 +8,7 @@ export const shards = [
   '26 July 2026. Curio comes 2nd Runner-Up of 220+ teams.',
   'September 2026. RetinoXAI and IFDCS for Smart India Hackathon.',
   '19 September 2026. CaseFile AI at VIT Vellore.',
-  'December 2026. Curio 2.0, this time in 3D.',
+  'December 2026. Curio 2.0 turns Class 10 chapters into 3D games.',
 ];
 export const first = 'Topic: Adarsh S. Each red shard is something I did.';
 export const bugs = 'The white ones are bugs. Jump over them.';

@@ -33,7 +33,7 @@ export const projects: Row[] = [
 export const more: { t: string; when: string; text: string; links: [string, string][] }[] = [
   { t: 'AI Analytics Platform', when: 'May 2026', text: 'Upload a CSV, ask it questions and get key figures, forecasts and a PDF report. Next.js, PostgreSQL, Prisma, Groq.', links: [['Demo', 'https://ai-analytics-platform-ten.vercel.app/'], ['Code', 'https://github.com/adarsh27062005-prog/ai-analytics-platform']] },
   { t: 'Submission Evaluator', when: 'November 2026', text: 'Checks Docker Hub homework for the faculty and writes the Excel report. FastAPI, Docker, 98 passing tests.', links: [['Demo', 'https://adarsh27062005-prog.github.io/docker-automation-faculty-toolkit/'], ['Code', 'https://github.com/adarsh27062005-prog/docker-automation-faculty-toolkit']] },
-  { t: 'Curio 2.0', when: 'December 2026', text: 'The next Curio: a topic becomes a 3D world that you walk through.', links: [['Demo', 'https://curio2-0.vercel.app'], ['Code', 'https://github.com/adarsh27062005-prog/Curio2.0']] },
+  { t: 'Curio 2.0', when: 'Since December 2026', text: 'Three CBSE Class 10 chapters as games you walk through in 3D. In private testing.', links: [['Code', 'https://github.com/adarsh27062005-prog/My_edtech_Project']] },
 ];
 
 export const skills: [string, string][] = [

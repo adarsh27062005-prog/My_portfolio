@@ -77,7 +77,7 @@ export const cases: Case[] = [
     ],
     figure: [['A level', 'about me'], 'Collect the nine shards. Each one holds a line from my résumé.'],
     proof: { title: ['2nd Runner-Up', 'out of 220+ teams'], nums: [['60 fps', 'from a physics engine we wrote by hand'], ['1', 'tool call builds the whole game'], ['0', 'audio files']], units: [{ total: 220, off: -3, text: 'One square is one team. We are the red one, in third place.' }] },
-    open: { title: 'What came next', text: 'In December I built Curio 2.0, where a topic becomes a 3D world you walk through with the narrator beside you.', link: ['Step inside Curio 2.0', 'https://curio2-0.vercel.app'], screen: { src: 'curio2', phone: [84, 70, 1106, 655], alt: 'The start page of Curio 2.0: Step inside what you’re learning. A field for the topic, with a heart, a volcano, a microscope and a wind turbine floating around it.' } },
+    open: { title: 'What comes next', text: 'I’m now building Curio 2.0. It turns three CBSE Class 10 chapters into games you walk through in 3D. The English story is a detective case, linear equations are a heist, and for electricity you repair a fair at night. It is in private testing.', link: ['Read the code of Curio 2.0', 'https://github.com/adarsh27062005-prog/My_edtech_Project'], screen: { src: 'curio2', phone: [160, 105, 860, 670], alt: 'The Footprints Case in Curio 2.0. The detective stands in a snowy village street at dusk, in front of an inn with lit windows, and a girl in a yellow scarf stands to the left.' } },
   },
   {
     k: 'rail', about: 'How SignalFailure replays a railway morning to find the one decision that caused the pileup.',

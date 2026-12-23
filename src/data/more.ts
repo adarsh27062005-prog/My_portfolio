@@ -27,7 +27,7 @@ export const years: { y: string; e: Entry[] }[] = [
     { d: 'November', t: 'Submission Evaluator', p: 'posters/evaluator.webp', n: 'It checks Docker Hub homework for the faculty.' },
     { d: 'Since November', t: 'Innovation Ambassador', p: 'when/ambassador.svg', n: 'Foundation level, 30 contact hours, with the MoE’s Innovation Cell and AICTE.' },
     { d: 'Since December', t: 'Physical sciences coordinator', p: 'when/council.svg', n: 'For the School of Physical Sciences in the Innovation Council.' },
-    { d: 'December', t: 'Curio 2.0', p: 'posters/curio2.webp', n: 'The platformer became a 3D world.' }] },
+    { d: 'Since December', t: 'Curio 2.0', p: 'posters/curio2.webp', n: 'Three CBSE Class 10 chapters as games you walk through in 3D.' }] },
   { y: '2027', e: [{ d: 'Open', t: 'Internship', p: 'open', n: 'In data science or AI engineering.', l: ['Write to me', '#contact'] }] },
   { y: '2028', e: [{ d: 'Expected', t: 'MSc finished', p: 'open', n: 'Ready for full-time work.' }] },
 ];
