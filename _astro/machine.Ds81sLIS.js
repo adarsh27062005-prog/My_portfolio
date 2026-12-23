@@ -1,0 +1,1 @@
+import{et as e}from"./director.BO-Ez1p6.js";var t=(t,n=0,r=0,i=0)=>{let a=new e;return()=>a.set(n,r,i).applyMatrix4(t.matrixWorld)};export{t};
