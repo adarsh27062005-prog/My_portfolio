@@ -2,7 +2,7 @@
  * SignalFailure: a glass model railway with its own planning chart standing on it. Along the track is distance, upwards is time, and every train
  * draws its line as it goes. The morning runs, jams, runs back to the one decision, and runs again with that decision changed.
  */
-import { BufferAttribute, BufferGeometry, CatmullRomCurve3, Color, CylinderGeometry, DoubleSide, DynamicDrawUsage, Group, InstancedMesh, Matrix4, Mesh, MeshBasicMaterial, PlaneGeometry, Quaternion, ShaderMaterial, TorusGeometry, TubeGeometry, Vector3 } from 'three';
+import { BufferAttribute, BufferGeometry, CatmullRomCurve3, CircleGeometry, Color, CylinderGeometry, DoubleSide, DynamicDrawUsage, Group, InstancedMesh, Matrix4, Mesh, MeshBasicMaterial, PlaneGeometry, Quaternion, ShaderMaterial, TorusGeometry, TubeGeometry, Vector3 } from 'three';
 import { BLUE, box, ease, facet, film, glass, INK, metal, mix, pebble, pile, RED, rest, shadow, sheet, solid, span, wire } from './studio';
 import { pin, type Machine } from './machine';
 
@@ -14,6 +14,7 @@ const where = (p: [number, number][], t: number) => { if (t <= p[0][0]) return (
 /** The loop past platform 6: leaves the main line at -1.9 and comes back at 1.5. */
 const loop = (x: number) => .56 * ease(span(x, -2.05, -1.25)) * (1 - ease(span(x, .75, 1.55)));
 
+const LENS = .15;
 export async function rail(): Promise<Machine> {
   const root = new Group(), model = new Group(); root.add(model);
   const slab = new Mesh(facet(11, 2.5, .3, .3, .05, 2).rotateX(-Math.PI / 2), glass({ thickness: .5, ior: 1.42, roughness: .04, dispersion: 3, attenuationColor: new Color('#4aa6ff'), attenuationDistance: .9 })); slab.position.set(0, -.2, .1); const rim = wire(slab.geometry, INK, .35, 30, false); rim.position.copy(slab.position); model.add(slab, rim);
@@ -50,12 +51,18 @@ export async function rail(): Promise<Machine> {
   // The turnout: the one place where a decision goes in.
   const ring = new Mesh(new TorusGeometry(.2, .018, 12, 60).rotateX(Math.PI / 2), new MeshBasicMaterial({ color: RED, transparent: true })); ring.position.set(-1.95, .06, .04); model.add(ring); const ringM = ring.material as MeshBasicMaterial;
   await rest();
+  // The signal past the platform end. It stands at red while the trains queue and clears once the replay sends 12658 the other way. Its red lens is the way out of this room.
+  const mast = new Group(); mast.position.set(2.12, 0, .74); mast.rotation.y = .12; model.add(mast); mast.add(pile().add(new CylinderGeometry(.022, .026, 1.02, 16), 0, .5, 0).add(new CylinderGeometry(.08, .1, .05, 24), 0, .02, 0).mesh(solid(INK, { roughness: .4 })));
+  const head = new Mesh(pebble(.42, .8, .12, .19, .025, 3, 10), solid(INK, { roughness: .3 })); head.position.y = 1.32; mast.add(head); const rims = pile(); for (const y of [1.135, 1.505]) rims.add(new TorusGeometry(LENS + .012, .014, 12, 48), 0, y, .075); mast.add(rims.mesh(metal('#e6ebfa', { roughness: .2 })));
+  const lamp = (y: number, c: Color) => { const m = new Mesh(new CircleGeometry(LENS, 48), new ShaderMaterial({ uniforms: { c: { value: c }, on: { value: 1 } }, vertexShader: 'varying vec2 u; void main(){ u=uv*2.-1.; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }', fragmentShader: 'varying vec2 u; uniform vec3 c; uniform float on; void main(){ float d=length(u), g=smoothstep(1.,.0,d), s=smoothstep(.34,.0,length(u-vec2(-.3,.38))); vec3 dark=c*.16+vec3(.01); gl_FragColor=vec4(mix(dark,c*(.75+1.5*g*g),on)+s*(.16+.3*on),1.); }' })); m.position.set(0, y, .078); mast.add(m); return m; };
+  const stop = lamp(1.505, RED), go = lamp(1.135, BLUE), lit = (m: Mesh, v: number) => { (m.material as ShaderMaterial).uniforms.on.value = v; };
+  await rest();
   const jamP = TRAINS.map((_, i) => line(i, 1)), freeP = TRAINS.map((_, i) => line(i, 0)); 
   return {
-    root, pins: [pin(model, X(2) - .5, .95, .3), pin(model, -1.95, .1, .04), pin(chart, X(2), Y(29.6), .03)], name: p => 1 - .62 * ease(span(p, .1, .3)),
-    update({ p, t, px, py, slim }) {
+    root, pins: [pin(model, X(2) - .5, .95, .3), pin(model, -1.95, .1, .04), pin(chart, X(2), Y(29.6), .03)], aim: pin(stop), door: [pin(stop), pin(stop, LENS), pin(stop, 0, LENS)], name: p => 1 - .62 * ease(span(p, .1, .3)),
+    update({ p, t, px, py, slim, f = 0 }) {
       const a = span(p, .12, .44), b = span(p, .47, .6), c = span(p, .66, .95), back = 9.2, now = p < .455 ? a * 34 : p < .64 ? mix(34, back, ease(b)) : mix(back, 37, c), fixed = p >= .63, flip = ease(span(p, .6, .66)), jam = 1 - flip; lu.now.value = now; lu.jam.value = jam;
-      cursor.position.y = Y(now); fall.scale.y = Y(now) - .55; fall.position.y = .55 + fall.scale.y / 2;
+      lit(stop, Math.max(span(p, .24, .28) * jam, span(f, 0, .16))); lit(go, 1 - Math.max(span(p, .24, .28) * jam, span(f, 0, .1))); cursor.position.y = Y(now); fall.scale.y = Y(now) - .55; fall.position.y = .55 + fall.scale.y / 2;
       let ahead = 1e9; TRAINS.forEach((_, i) => {
         const on = fixed && i === 0, x0 = X(where((fixed ? freeP : jamP)[i], now + Math.min(0, 0))); let x = x0; if (on) x = x0 < -.05 ? x0 : now < 30 ? Math.min(x0, .02) : x0; else { x = Math.min(x0, ahead - 1.08); ahead = x; }
         for (let k = 0; k < CARS; k++) { const cx = x - k * .325 + .02, z = on ? loop(cx) : 0, yaw = on ? Math.atan2(loop(cx + .02) - loop(cx - .02), .04) : 0, show = Math.abs(cx) < 5.4 ? 1 : 0; M.compose(V.set(cx, .135, z), Q.setFromAxisAngle(UP, -yaw), S.set(show, show, show)); cars.setMatrixAt(i * CARS + k, M); M.compose(V.set(cx, .158, z), Q, S); panes.setMatrixAt(i * CARS + k, M); M.compose(V.set(cx, .012, z), Q, S); under.setMatrixAt(i * CARS + k, M); } }); S.set(1, 1, 1);

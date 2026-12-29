@@ -2,6 +2,7 @@ import gsap from 'gsap';
 import { covers } from './covers';
 import { edges } from './edges';
 import { keepPlace, navColour, reduced, watchHeight } from './shell';
+import { flight } from './stage';
 import { warm } from './warm';
 import type { Live } from './world';
 
@@ -11,8 +12,8 @@ function machine() {
   const hero = document.querySelector<HTMLElement>('[data-hero]'); if (!hero || reduced) return;
   const k = ORDER.indexOf(hero.dataset.hero!), stage = hero.querySelector<HTMLElement>('[data-stage]')!; let live: Live | null = null, seen = true, t = 0; const at = START[k];
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (!seen) live?.stop(); }, { rootMargin: '4% 0px' }).observe(hero);
-  gsap.ticker.add((_, ms) => { if (!live || !seen || document.hidden) return; t += ms / 1000; const down = Math.min(1, Math.max(0, scrollY / innerHeight)); live.frame({ i: 0, p: Math.min(1, at + .012 * Math.sin(t * .7) + .3 * down), q: 0, edge: -1, next: 0 }, Math.min(.05, ms / 1000), ms); });
-  const load = () => import('../world/director').then(m => m.direct(stage, [stage], k)).then(l => { if (!l) return; live = l; const go = () => { if (stage.dataset.ready === undefined) { setTimeout(go, 60); return; } requestAnimationFrame(() => requestAnimationFrame(() => stage.classList.add('live'))); }; go(); }).catch(() => {});
+  gsap.ticker.add((_, ms) => { if (!live || !seen || document.hidden) return; t += ms / 1000; const down = Math.min(1, Math.max(0, scrollY / innerHeight)); live.frame({ i: 0, n: 1, h: 0, f: 0, p: Math.min(1, at + .012 * Math.sin(t * .7) + .3 * down) }, Math.min(.05, ms / 1000), ms); });
+  const load = () => import('../world/director').then(m => m.direct(stage, [stage], k)).then(l => { if (!l) return; live = flight.live = l; const go = () => { if (stage.dataset.ready === undefined) { setTimeout(go, 60); return; } requestAnimationFrame(() => requestAnimationFrame(() => stage.classList.add('live'))); }; go(); }).catch(() => {});
   const soon = () => setTimeout(load, matchMedia('(pointer:fine)').matches ? 700 : 1200), start = () => document.readyState === 'complete' ? soon() : addEventListener('load', soon);   // after the turn of the page
   (document as any).prerendering ? document.addEventListener('prerenderingchange', start, { once: true }) : start();   // a page prepared in advance waits until it is opened
 }

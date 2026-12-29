@@ -36,11 +36,11 @@ export function watchHeight() {
 }
 // Turning a phone or a tablet changes the length of every section. The reader stays where they were by section, not by pixel.
 export function keepPlace() {
-  const marks = $$<HTMLElement>('main > *, [data-at], body > footer'), tops = () => [...marks.map(m => m.getBoundingClientRect().top + scrollY), page.scrollHeight]; let w = innerWidth, i = 0, k = 0, noting = 0, turning = 0;
+  const marks = $$<HTMLElement>('main > *, [data-at], body > footer'), tops = () => [...marks.map(m => m.getBoundingClientRect().top + scrollY), page.scrollHeight]; let w = innerWidth, h = innerHeight, i = 0, k = 0, noting = 0, turning = 0; const mouse = matchMedia('(pointer:fine)').matches;   // on a phone the height changes with the browser's bars, and nothing should move
   const note = () => { noting = 0; if (turning) return; const T = tops(); i = 0; while (i < marks.length - 1 && T[i + 1] <= scrollY + 2) i++; k = (scrollY - T[i]) / Math.max(1, T[i + 1] - T[i]); };
   note(); addEventListener('scroll', () => { clearTimeout(noting); noting = window.setTimeout(note, 160); }, { passive: true });
   addEventListener('resize', () => {
-    if (innerWidth === w) return; w = innerWidth; clearTimeout(turning);
+    if (innerWidth === w && (!mouse || innerHeight === h)) return; w = innerWidth; h = innerHeight; clearTimeout(turning);
     turning = window.setTimeout(() => { ScrollTrigger.refresh(); const T = tops(), y = T[i] + (T[i + 1] - T[i]) * k; lenis ? lenis.scrollTo(y, { immediate: true, force: true }) : scrollTo(0, y); setTimeout(() => { turning = 0; }, 300); }, 130);
   });
 }
@@ -69,6 +69,15 @@ const near = new IntersectionObserver(es => es.forEach(e => {
   if (!e.isIntersecting) return; near.unobserve(e.target); const el = e.target as HTMLElement; figs[el.dataset.fig!]?.().then(m => m.mount(el, reduced));
 }), { rootMargin: '90% 0px' });
 $$('[data-fig]').forEach(f => near.observe(f));
+
+// Hands instead of a mouse. Nothing of it is loaded before its button is pressed, and whoever comes from another page of this site with their hands on keeps them on.
+const hands = (from: HTMLElement | null, quiet = false) => import('../hands/hands').then(m => m.start(from, quiet)).catch(() => {});
+$$<HTMLButtonElement>('[data-hands-open]').forEach(b => b.addEventListener('click', () => hands(b)));
+$$<HTMLButtonElement>('[data-play-film]').forEach(b => b.addEventListener('click', () => import('./film').then(m => m.play(b))));
+const tones = $$<HTMLButtonElement>('[data-sound-on]'); tones.forEach(b => b.addEventListener('click', () => Promise.all([import('../sound/ear'), import('./deck')]).then(([s]) => s.sound(!s.sounding()))));
+addEventListener('sound', e => tones.forEach(b => { b.textContent = (e as CustomEvent<boolean>).detail ? 'Turn off the sound' : 'Turn on the sound'; }));
+const resume = () => { try { if (sessionStorage.hands) hands(null, true); } catch {} };
+(document as any).prerendering ? document.addEventListener('prerenderingchange', resume, { once: true }) : resume();   // the browser may prepare a page before anyone asks for it
 
 // Into a project: the machine on this page turns into the one that opens the next page. The browser does the rest (see "Pages" in global.css).
 $$<HTMLAnchorElement>('a[href^="/work/"]').forEach(a => a.addEventListener('click', e => {

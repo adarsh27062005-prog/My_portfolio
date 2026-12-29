@@ -3,7 +3,7 @@
 import { certs } from '../data/more';
 const tilt = [-2.5, 3.5, 2, -4.5, 3, -1.5, 4.5, -3.5, 1.5, -2, 3], off = [[0, 0], [5, 3], [-5, 4], [4, -4], [-4, -3], [6, 1], [-6, 0], [2, 6], [-2, -6], [5, -2], [-3, 5]];
 ---
-<section class="certs" id="certificates" data-theme="paper" data-certs aria-labelledby="certs-h">
+<section class="certs" data-film="1.3 0, 1.2 1" id="certificates" data-theme="paper" data-certs aria-labelledby="certs-h">
   <i class="edge" data-edge aria-hidden="true"></i>
   <div class="col">
     <h2 class="t" id="certs-h">Eleven <em>certificates</em></h2>
@@ -18,11 +18,11 @@ const tilt = [-2.5, 3.5, 2, -4.5, 3, -1.5, 4.5, -3.5, 1.5, -2, 3], off = [[0, 0]
 </section>
 <style>
   .certs{position:relative;z-index:6;--edge:var(--paper);overflow-x:clip;padding:var(--air) var(--m);display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);column-gap:clamp(2rem,5vw,6rem)}
-  ul{list-style:none;padding:0;margin-top:clamp(2rem,6vh,4rem);border-bottom:1px solid var(--rule)}
-  button{position:relative;display:grid;grid-template-columns:1fr auto;column-gap:var(--g);align-items:baseline;width:100%;padding:.95rem 0 1rem;border-top:1px solid var(--rule);cursor:zoom-in}
+  ul{list-style:none;padding:0;margin-top:clamp(1.6rem,4.6vh,3rem);border-bottom:1px solid var(--rule)}
+  button{position:relative;display:grid;grid-template-columns:1fr auto;column-gap:var(--g);align-items:baseline;width:100%;padding:.68rem 0 .74rem;border-top:1px solid var(--rule);cursor:zoom-in}
   .n{font-size:var(--f-entry);font-weight:560;line-height:1.22;letter-spacing:-.026em;color:var(--soft);transition:transform .55s var(--out),color .3s}.by{grid-row:2;transition:transform .55s var(--out)}.d{grid-area:1/2;text-align:right}
   .th{display:none}
-  button::before{content:'';position:absolute;left:0;top:1.42rem;width:1.9rem;height:.95rem;--cut:.34rem;clip-path:var(--facet);background:var(--red);transform:scaleX(0);transform-origin:0 50%;transition:transform .45s var(--out)}
+  button::before{content:'';position:absolute;left:0;top:1.15rem;width:1.9rem;height:.95rem;--cut:.34rem;clip-path:var(--facet);background:var(--red);transform:scaleX(0);transform-origin:0 50%;transition:transform .45s var(--out)}
   button[data-on] .n{color:var(--ink)}
   .side{position:relative}
   .pile{position:sticky;top:calc(50svh - 17vw);height:34vw;cursor:zoom-in}

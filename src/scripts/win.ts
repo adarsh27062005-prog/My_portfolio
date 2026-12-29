@@ -1,6 +1,8 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { legs } from '../data/legs';
 import { moment, tabbed, whenPinned, wipe } from './stage';
+import { type Door, passage } from './world';
 import { zoom } from './zoom';
 
 const N = 120, span = (p: number, a: number, b: number) => Math.min(1, Math.max(0, (p - a) / (b - a)));
@@ -48,20 +50,24 @@ export function winScene(reduced: boolean) {
     pos = Math.abs(goal - pos) < .004 ? goal : pos + (goal - pos) * (rest ? .1 : .13); ready = tend(); draw();
   });
 
-  const a = $('[data-a]'), b = $('[data-b]'), say = $('[data-say]'), more = $('[data-more]'), out = gsap.parseEase('power3.out'), io = gsap.parseEase('power2.inOut');
-  let flat = false, now = 0; const cx = 36.5;
+  const a = $('[data-a]'), b = $('[data-b]'), say = $('[data-say]'), more = $('[data-more]'), out = gsap.parseEase('power3.out'), io = gsap.parseEase('power2.inOut'), inn = gsap.parseEase('power2.in');
+  let flat = false, now = 0, T = 2.3; const FLY = legs[legs.length - 1].fly, inside = $('[data-in]'); let wide = innerWidth, B = { al: 0, aw: 1, bl: 0, bw: 1 };
+  const measure = () => { wide = stage.clientWidth; T = Math.max(.1, root.offsetHeight / stage.offsetHeight - 1); B = { al: a.offsetLeft, aw: a.offsetWidth, bl: b.offsetLeft, bw: b.offsetWidth }; };
+  /** `q` counts screens. The first FLY of them are the last flight of the section above: the trophy stands in the envelope the camera flies into. */
   const render = (p: number) => {
-    now = p; if (flat) return; const wide = io(span(p, 0, .25)) * 134, cy = 46 + 36 * (1 - io(span(p, .02, .34))), k = out(span(p, .1, .42)), t = span(p, .44, .58);
-    // The room opens as a diamond, from the diamond on top of the trophy. It starts in the empty space under the links above and rises, so it never covers a line that is still being read.
-    stage.style.clipPath = wide < 134 ? `polygon(${cx}% ${cy - wide}%,${cx + wide}% ${cy}%,${cx}% ${cy + wide}%,${cx - wide}% ${cy}%)` : ''; stage.style.visibility = p <= .001 ? 'hidden' : ''; root.dataset.on = wide > cy + 38 ? 'ink' : 'paper';
-    aim = 8 - 120 * 1.5 * (1 - out(span(p, .06, .6))) + 26 * span(p, .72, 1);
-    cv.style.transform = `translate3d(0,calc(${(1 - k) * 46}% + ${cy - 46}svh),0) scale(${1.16 - .16 * k})`;
-    a.style.transform = `translate3d(${(1 - k) * 34}vw,0,0)`; b.style.transform = `translate3d(${(1 - k) * -30}vw,0,0)`; a.style.opacity = b.style.opacity = String(span(p, .16, .3));
+    now = p; if (flat) return; const q = p * T, f = Math.min(1, q / FLY), k = io(span(q, FLY * .86, FLY + .5)), w = out(span(q, FLY * .84, FLY + .52)), t = span(q, FLY + .42, FLY + .78);
+    stage.style.visibility = f <= .47 ? 'hidden' : ''; stage.style.pointerEvents = f < 1 ? 'none' : ''; root.dataset.on = f > .95 ? 'ink' : 'red'; if (f >= 1) stage.style.clipPath = '';
+    inside.style.transform = f < 1 ? `scale(${(.4 + .6 * inn(span(f, .4, 1))).toFixed(4)})` : ''; inside.style.opacity = f < .72 ? span(f, .49, .7).toFixed(3) : '';
+    aim = 8 - 120 * 1.5 * (1 - out(span(q, FLY * .4, FLY + .9))) + 26 * span(q, FLY + 1, T);
+    cv.style.transform = `translate3d(${((1 - k) * 13.5).toFixed(3)}vw,0,0)`;
+    // Both words come out from behind the trophy: neither shows on the other side of it.
+    const mid = (36.5 + (1 - k) * 13.5) / 100 * wide, xa = (1 - w) * (mid - B.al), xb = (1 - w) * (mid - B.bl - B.bw); a.style.transform = `translate3d(${xa.toFixed(1)}px,0,0)`; b.style.transform = `translate3d(${xb.toFixed(1)}px,0,0)`; a.style.clipPath = w < 1 ? `inset(-20% ${Math.max(0, B.al + xa + B.aw - mid).toFixed(1)}px -20% -20%)` : ''; b.style.clipPath = w < 1 ? `inset(-20% -20% -20% ${Math.max(0, mid - B.bl - xb).toFixed(1)}px)` : '';
     [say, more].forEach((el, i) => { const q = out(span(t, i * .25, .75 + i * .25)); el.style.opacity = String(q); el.style.transform = `translate3d(0,${(1 - q) * 30}px,0)`; });
   };
-  whenPinned(stage, () => { flat = false; root.dataset.scene = ''; render(now); }, () => { flat = true; delete root.dataset.scene; delete root.dataset.on; wipe([stage, cv, a, b, say, more], 'clip-path', 'visibility', 'transform', 'opacity'); });
-  ScrollTrigger.create({ trigger: root, start: 'top top', end: 'bottom bottom', onUpdate: s => render(s.progress), onRefresh: s => render(s.progress) });
+  // The section above says in every frame where its envelope is open. Without its graphics the room opens as a diamond, like the one on top of the trophy.
+  passage.draw = (f: number, door: Door) => { if (flat || f >= 1) { stage.style.clipPath = ''; return; } const d = io(span(f, .47, .99)) * 104; stage.style.clipPath = door ? `polygon(${door.map(([x, y]) => `${x.toFixed(1)}px ${y.toFixed(1)}px`).join(',')})` : `polygon(50% ${50 - d}%,${50 + d}% 50%,50% ${50 + d}%,${50 - d}% 50%)`; };
+  whenPinned(stage, () => { flat = false; root.dataset.scene = ''; render(now); }, () => { flat = true; delete root.dataset.scene; delete root.dataset.on; wipe([stage, inside, cv, a, b, say, more], 'clip-path', 'visibility', 'transform', 'opacity', 'pointer-events'); });
+  ScrollTrigger.create({ trigger: root, start: 'top top', end: 'bottom bottom', onUpdate: s => render(s.progress), onRefresh: s => { measure(); render(s.progress); } });
   ScrollTrigger.create({ trigger: stage, start: 'top bottom', end: 'bottom top', onUpdate: s => { if (flat) aim = 8 + (s.progress - .42) * 190; } });   // on a phone everything is simply there and only the trophy turns
-  tabbed(root, () => flat || now > .59 && now < .97 ? null : moment(root, .7)); const above = root.previousElementSibling as HTMLElement;
-  tabbed(above, el => { const top = moment(root, 0); return !flat && scrollY > top ? Math.min(top, el.getBoundingClientRect().top + scrollY - innerHeight * .4) : null; });   // the scene lies over the end of the section above
+  tabbed(root, () => flat || now * T > FLY + .75 && now < .97 ? null : moment(root, (FLY + .85) / T));
 }

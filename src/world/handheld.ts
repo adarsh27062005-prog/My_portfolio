@@ -41,7 +41,7 @@ export async function handheld(screen: HTMLCanvasElement): Promise<Machine & { t
   let size = screen.width, near = 0, zoom = 0;
   const closed = [.17, .13, .09, -.13, -.27, -.36], parts = [front, pads, view, pcb, power, back];
   return {
-    root, tex, play(on: boolean) { near = on ? 1 : 0; }, pins: [pin(view, -.6, SH / 2, .05), pin(mcp, 0, .37, .06), pin(spk, .1, .3, .1)], name: () => 1,
+    root, tex, play(on: boolean) { near = on ? 1 : 0; }, pins: [pin(view, -.6, SH / 2, .05), pin(mcp, 0, .37, .06), pin(spk, .1, .3, .1)], aim: pin(lit), door: [pin(lit, -SW / 2, SH / 2), pin(lit, SW / 2, SH / 2), pin(lit, SW / 2, -SH / 2), pin(lit, -SW / 2, -SH / 2)], name: () => 1,
     update({ p, t, dt, px, py, slim }) {
       const open = ease(span(p, .18, .42)) * (1 - ease(span(p, .6, .78))), play = ease(span(p, .62, .82)); parts.forEach((g, i) => { g.position.z = mix(closed[i], g.userData.z, open); });
       body.rotation.set(mix(mix(-.12, .42, open), 0, play) - py * mix(.2, .05, play), mix(mix(.5, -.86, ease(span(p, .1, .42))), 0, play) + px * mix(.38, .09, play) * (1 - zoom * .8), mix(mix(-.1, .03, open), 0, play)); body.position.set(0, Math.sin(t * .7) * .035 * (1 - play) + play * .12, play * (slim ? 0 : 1.15 + zoom * 2.0)); zoom += (near * play - zoom) * (1 - Math.exp(-dt * 6)); body.scale.setScalar(mix(.92, 1, ease(span(p, 0, .2))) * mix(1, .9, open) * (slim ? .5 : 1));

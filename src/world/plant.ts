@@ -57,7 +57,7 @@ export async function plant(): Promise<Machine> {
   await rest();
   let shaded = false;
   return {
-    root, pins: [pin(sat, 0, .1, 0), pin(land, HOT[0][0], 1.75, HOT[0][1]), pin(land, FIRE[0], 1.42, FIRE[1])], name: p => 1 - .3 * ease(span(p, .6, .8)),
+    root, pins: [pin(sat, 0, .1, 0), pin(land, HOT[0][0], 1.75, HOT[0][1]), pin(land, FIRE[0], 1.42, FIRE[1])], aim: pin(land, FIRE[0], .8, FIRE[1]), name: p => 1 - .3 * ease(span(p, .6, .8)),
     update({ p, t, px, py, slim }) {
       const go = ease(span(p, .56, .8)), passes = span(p, .1, .58) * 3, n = Math.min(2, Math.floor(passes)), f = passes - n, sx = (n % 2 ? -1 : 1) * mix(-2.75, 2.75, ease(clamp(f))) + px * .25 * (1 - go), known = (x: number, k: number) => n > k ? 1 : n < k ? 0 : span((n % 2 ? -1 : 1) * (sx - x), -.12, .2);
       model.rotation.set(mix(.62, .5, go) - py * .1, mix(-.5, -.98, go) + px * .2 + Math.sin(t * .3) * .02, 0); model.position.set(mix(0, -.35, go), mix(-.78, -.62, go) + Math.sin(t * .6) * .02, mix(0, .95, go)); model.scale.setScalar(mix(.84, .94, ease(span(p, 0, .2))) * (slim ? .5 : 1));

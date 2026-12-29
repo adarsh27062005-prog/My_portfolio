@@ -1,11 +1,12 @@
 ---
-/** The NitroStack result. The trophy is a Blender copy of the real one: a cut-out that turns with the scroll, or by hand. */
+/** The NitroStack result. The flight above ends in an envelope, and this is what stands inside it. The trophy is a Blender copy of the real one: a cut-out that turns with the scroll, or by hand. */
 import { win } from '../data/more';
 import { keep } from '../data/site';
+import { legs } from '../data/legs';
 ---
-<section class="win" id="win" data-theme="ink" data-win aria-labelledby="win-h">
+<section class="win" data-film="2.8 .77, 1.5 .97" id="win" data-theme="ink" data-win aria-labelledby="win-h" style={`--fly:${legs.at(-1)!.fly}`}>
   <i class="at" id="hackathons"></i>
-  <div class="stage" data-stage>
+  <div class="stage" data-stage><div class="hold" data-in>
     <h2 class="big" id="win-h"><span class="a" data-a>2nd</span> <em class="v b" data-b>Runner-Up</em></h2>
     <canvas class="cup" data-cup width="440" height="1041" role="img" aria-label="Glass trophy with a diamond on top, engraved NitroStack Hackathon 2026, Second Runner-Up. It turns as you scroll and you can drag it round."></canvas>
     <noscript><img class="cup" src="/trophy/008.webp" alt="Glass trophy engraved NitroStack Hackathon 2026, Second Runner-Up" /></noscript>
@@ -18,7 +19,7 @@ import { keep } from '../data/site';
         <p class="s dim">Team LLMao, and the real trophy.</p>
       </div>
     </div>
-  </div>
+  </div></div>
 </section>
 <style>
   .win{position:relative;z-index:2;background:none}.at{position:absolute;top:0}   /* the menu lands here: where the trophy is fully on show */
@@ -40,8 +41,9 @@ import { keep } from '../data/site';
   @media(hover:hover){.print:hover img{transform:scale(1.045)}}
   .print:focus-visible{clip-path:none}
   @media(min-height:560px) and (prefers-reduced-motion:no-preference){
-    :global(.js) .win{height:370svh;margin-top:-100svh;pointer-events:none}   /* it lies over the section above, whose links must stay clickable */
-    :global(.js) .stage{position:sticky;top:0;min-height:0;pointer-events:auto}:global(.js) .at{top:167svh}
+    :global(.js) .win{height:calc((2.3 + var(--fly))*100svh);margin-top:calc((1 + var(--fly))*-100svh);pointer-events:none}   /* it lies over the last flight of the section above, whose links must stay clickable */
+    :global(.js) .hold{position:absolute;inset:0;will-change:transform}
+    :global(.js) .stage{position:sticky;top:0;min-height:0;pointer-events:auto}:global(.js) .at{top:calc((var(--fly) + .72)*100svh)}
   }
   @media(min-width:821px) and (max-height:559px){.stage{min-height:48rem;--ch:min(44rem,62vw)}}   /* a phone on its side: one tall panel */
   @media(max-width:1100px) and (min-width:821px){.more{flex-direction:column;align-items:flex-end;gap:1.4rem}dl{grid-template-columns:repeat(4,auto);gap:.8rem 1.4rem}}
@@ -54,6 +56,6 @@ import { keep } from '../data/site';
     dl{grid-template-columns:repeat(4,auto);justify-content:space-between;gap:.8rem}
   }
   @media(max-width:820px) and (min-height:560px) and (prefers-reduced-motion:no-preference){
-    :global(.js) .win{height:auto;margin-top:0}:global(.js) .at{top:0}:global(.js) .stage{position:relative;padding-bottom:26svh}   /* time with the photos before the next section covers them */
+    :global(.js) .win{height:auto;margin-top:0}:global(.js) .hold{position:static}:global(.js) .at{top:0}:global(.js) .stage{position:relative;padding-bottom:26svh}   /* time with the photos before the next section covers them */
   }
 </style>

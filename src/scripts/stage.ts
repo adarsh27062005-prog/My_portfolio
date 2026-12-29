@@ -1,4 +1,8 @@
 /** Small helpers the scenes and figures share. */
+import type { Live } from './world';
+
+/** What is flying right now, for whoever wants to steer it: the hands and the film. `rest` names the nearest place at which nothing is half way through. */
+export const flight: { live: Live | null; rest(y: number): number; at: { y: number; k: string; next?: string; h: number; f: number } | null; cues(): [number, number][]; ready(): number } = { live: null, rest: y => y, at: null, cues: () => [], ready: () => 1 };
 
 /**
  * A scene plays only where the CSS pins its stage. Turning a tablet or dragging a window can change that at any moment,

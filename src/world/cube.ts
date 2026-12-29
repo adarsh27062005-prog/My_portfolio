@@ -32,7 +32,7 @@ export async function cube(): Promise<Machine> {
   for (let i = 0; i < N; i++) { const s = Math.floor(i / (C * R)), r = Math.floor(i / C) % R, c = i % C; T[i * 3] = c; T[i * 3 + 1] = r ? 1 + (r * 3 + s * 5 + c * (r % 2)) % 7 : 0; }
   const badAt = new Vector3();
   return {
-    root, pins: [() => new Vector3().copy(badAt), pin(body, -1.2, 1.7, 1.2), pin(ray, 1.95, 1.6, 0)], name: p => 1 - .97 * ease(span(p, .34, .56)),
+    root, pins: [() => new Vector3().copy(badAt), pin(body, -1.2, 1.7, 1.2), pin(ray, 1.95, 1.6, 0)], aim: pin(red), name: p => 1 - .97 * ease(span(p, .34, .56)),
     update({ p, t, dt, px, py, slim }) {
       const fan = ease(span(p, .2, .5)), pick = ease(span(p, .52, .78)), gapZ = mix(D + .035, .86, fan) * (1 - pick * .25), scan = span(p, .1, .56);
       body.rotation.y = mix(-.62, -.86, fan) * (1 - pick) + pick * -.34 + px * .28; body.rotation.x = mix(.34, .26, fan) * (1 - pick) + pick * .06 - py * .16; body.rotation.z = 0; body.position.set(mix(0, .25, fan) * (1 - pick), Math.sin(t * .7) * .03, mix(0, -1.1, fan) * (1 - pick) + pick * -.2); const k = mix(.86, 1.02, ease(span(p, 0, .2))) * mix(1, .86, pick); body.scale.setScalar(k * (slim ? .52 : 1));

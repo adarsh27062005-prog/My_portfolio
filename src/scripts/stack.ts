@@ -19,7 +19,7 @@ export function stackScene(reduced: boolean) {
   tools.forEach(t => { t.addEventListener('pointerenter', e => e.pointerType === 'mouse' && pick(t)); t.addEventListener('focus', () => pick(t)); t.addEventListener('click', () => pick(t)); });
   if (reduced) return;
 
-  const names = $$<HTMLButtonElement>('[data-names] button'), chip = $('[data-chip]'), spare = $('.spare'), hint = $('.out .s'), foot = [$('[data-names]'), $('[data-out]')], out = gsap.parseEase('power3.out'), io = gsap.parseEase('power2.inOut'), IN = .1, END = .985;
+  const names = $$<HTMLButtonElement>('[data-names] button'), chip = $('[data-chip]'), spare = $('.spare'), hint = $('.out .s'), foot = [$('[data-names]'), $('[data-out]')], out = gsap.parseEase('power3.out'), io = gsap.parseEase('power2.inOut'), IN = .16, END = .985;
   let S = 0, H = 0, row = 0, pitch = .05, now = -1, p = 0, mx = 0, my = 0, tx = 0, ty = 0, raf = 0;
   // On a phone the names stand under the pile, so the slabs lie as close together as the screen asks. One slab reaches down to .554 of its width.
   const size = () => { S = slabs[0].offsetWidth; H = innerHeight; row = names[0].offsetHeight; const room = names[0].getBoundingClientRect().top - slabs[0].parentElement!.getBoundingClientRect().top; pitch = innerWidth > 820 ? .05 : Math.min(.05, Math.max(.012, (room / S - .554) / 5)); };

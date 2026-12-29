@@ -1,4 +1,4 @@
-import { readdir, readFile, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, readdir, readFile, stat, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
@@ -23,6 +23,10 @@ const underSub = {
     },
   },
 };
+
+/** The hand control runs on Google's MediaPipe. Its engine (13 MB) is installed with the packages and copied next to its model, so this site needs no other server. */
+const from = fileURLToPath(new URL('node_modules/@mediapipe/tasks-vision/', import.meta.url)), to = fileURLToPath(new URL('public/hands/', import.meta.url)); await mkdir(to, { recursive: true });
+for (const [a, b] of [['vision_bundle.cjs', 'vision_bundle.js'], ['wasm/vision_wasm_internal.js', 'vision_wasm_internal.js'], ['wasm/vision_wasm_internal.wasm', 'vision_wasm_internal.wasm']]) { const now = await stat(to + b).catch(() => null), then = await stat(from + a).catch(() => null); if (then && now?.size !== then.size) await copyFile(from + a, to + b); }
 
 export default defineConfig({
   site: SITE,

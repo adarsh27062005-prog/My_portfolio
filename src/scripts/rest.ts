@@ -16,25 +16,29 @@ export function timeline(reduced: boolean) {
   const num = $<SVGElement>('.num4', root), old4 = $<SVGPathElement>('[data-last]', num), new4 = $<SVGPathElement>('[data-next]', num), ends = [...num.dataset.ends!], BW = 560, BH = 162, gap = BH * GAP, dw = (BW - gap * 3) / 4, ink = pen(BW, BH, 4);
   // The picture under the year belongs to the entry you are at. The next one is wiped in the way you are going.
   const frame = $<HTMLElement>('[data-view]', root), pic = (n: number) => { const p = ens[n]?.dataset.pic; return p && p !== 'open' ? `/img/${p}` : ''; }; let ready = false, held = '';
+  const cap = $<HTMLElement>('[data-cap]', root), words = ens.map(e => $('.what', e).textContent!);
   const show = (n: number, back: boolean) => {
-    if (!ready) return; const src = pic(n); frame.classList.toggle('open', ens[n].dataset.pic === 'open'); [n + 1, n - 1, n + 2].forEach(k => { if (pic(k)) new Image().src = pic(k); }); if (src === held) return; held = src;
+    cap.textContent = words[n]; if (!ready) return; const src = pic(n); frame.classList.toggle('open', ens[n].dataset.pic === 'open'); [n + 1, n - 1, n + 2].forEach(k => { if (pic(k)) new Image().src = pic(k); }); if (src === held) return; held = src;
     const old = [...frame.children] as HTMLElement[]; old.slice(0, -2).forEach(o => o.remove()); if (!src) { old.forEach(o => o.classList.add(back ? 'l' : 'r')); setTimeout(() => old.forEach(o => o.remove()), 820); return; }
     const im = new Image(800, 500); im.alt = ''; im.src = src; im.className = back ? 'r' : 'l'; frame.append(im); im.decode().catch(() => {}).then(() => { im.getBoundingClientRect(); im.className = ''; setTimeout(() => old.forEach(o => o.remove()), 820); });
   };
-  const roll = { f: 0 }; let top = 0, G: number[] = [], E: number[] = [], now = -1, H = 0, at = 0, goal = -1;
-  const size = () => { H = innerHeight; const b = list.getBoundingClientRect().top; top = b + scrollY; G = yrs.map(y => y.getBoundingClientRect().top - b); G.push(list.offsetHeight); E = ens.map(e => e.getBoundingClientRect().top - b); };
+  const roll = { f: 0 }; let top = 0, E: number[] = [], now = -1, H = 0, at = 0, goal = -1, long = 0, by = -1, soon = 0;
+  const size = () => { H = innerHeight; const b = list.getBoundingClientRect().top; top = b + scrollY; long = list.offsetHeight; E = ens.map(e => e.getBoundingClientRect().top - b); };
   const paint = () => {
     const k = clamp(Math.floor(roll.f + .001), 0, ends.length - 1), q = clamp((roll.f - k) * 1.06 - .03, 0, 1), g = gap * Math.min(1, q * 9, (1 - q) * 9), h = (BH - g) * q, put = (p: SVGPathElement, c: string | undefined, y: number, v: number) => p.setAttribute('d', c && v > 1.5 ? outline(glyph(c, dw, v, ink), (dw + gap) * 3, y) : '');
     put(old4, ends[k], 0, BH - g - h); put(new4, ends[k + 1], BH - h, h);
   };
   const render = () => {
-    at = scrollY + H * (innerWidth <= 820 ? .38 : .5) - top; let n = 0; while (n < ens.length - 1 && at > E[n + 1] - 12) n++; const k = yrs.indexOf(ens[n].closest('[data-yr]')!);
+    // On a phone the line lies at .38 of the screen. Beside the list everything has to pass while the picture stands still, so the line sinks from .5 to .84.
+    if (innerWidth <= 820) at = scrollY + H * .38 - top; else { const a = top - H * .5; at = clamp((scrollY - a) / Math.max(200, long - H * .34)) * long; }
+    let n = 0; while (n < ens.length - 1 && at > E[n + 1] - 12) n++; if (by >= 0) n = by; const k = yrs.indexOf(ens[n].closest('[data-yr]')!);
     // The roll runs on its own clock, so it always ends on a whole digit wherever the scroll stops.
     if (k !== goal) { if (goal < 0) roll.f = k; else gsap.to(roll, { f: k, duration: .95, ease: 'power3.out', overwrite: true, onUpdate: paint }); goal = k; }
     paint();
-    if (n !== now) { ens[now]?.removeAttribute('data-on'); ens[n].setAttribute('data-on', ''); show(n, n < now); now = n; chip.style.transform = `translate3d(0,${E[n]}px,0)`; }
+    if (n !== now) { ens[now]?.removeAttribute('data-on'); ens[n].setAttribute('data-on', ''); const back = n < now; now = n; clearTimeout(soon); if (innerWidth <= 820) show(n, back); else soon = window.setTimeout(() => show(n, back), 90); chip.style.transform = `translate3d(0,${E[n]}px,0)`; }
   };
   const all = () => { size(); render(); };
+  ens.forEach((e, i) => e.addEventListener('pointerenter', p => { if (p.pointerType === 'mouse' && innerWidth > 820) { by = i; render(); } })); list.addEventListener('pointerleave', () => { if (by >= 0) { by = -1; render(); } });   // the one under the mouse, as long as it is there
   all(); document.fonts.ready.then(all); addEventListener('resize', all); ScrollTrigger.create({ trigger: root, start: 'top bottom', end: 'bottom top', onUpdate: render, onRefresh: all }); near(root, () => { ready = true; show(Math.max(0, now), false); });
 }
 

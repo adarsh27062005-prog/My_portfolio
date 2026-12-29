@@ -144,7 +144,7 @@ components:
 
 ## Overview
 
-The work is shown as objects: six 3D models on the front page, one for each project, a glass stack for the skills and the glass trophy from NitroStack. They get the full screen, and everything around them is quiet and flat: the name in plain ink letters, small drawings, cool paper, a lot of room. A project page opens on its model and is calm from there on, so it can be read.
+The work is shown as objects: six 3D machines on the front page, one for each project, a globe with the day's fires, a glass stack for the skills and the glass trophy from NitroStack. One camera flies through the machines without a cut. They get the full screen, and everything around them is quiet and flat: the name in plain ink letters, small drawings, cool paper, a lot of room. A project page opens on its model and is calm from there on, so it can be read.
 
 Large things are 3D, small things are flat drawings. The two are never mixed in one row.
 
@@ -183,7 +183,7 @@ Only lines that must fill a width or fit a height leave the scale: the six proje
 
 ## Layout
 
-One margin, full-width sections, and one idea on a screen. Text sits left, the figure right; the opening, the trophy and the end are centred on their object. The six project rooms share one pinned stage, and each new room rises over the last one. Below 820px everything is one column, and the figures come right after the words they belong to.
+One margin, full-width sections, and one idea on a screen. Text sits left, the figure right; the opening, the trophy and the end are centred on their object. The project rooms share one pinned stage. The camera holds in each room and then flies on into the next (`src/data/legs.ts`). Below 820px everything is one column, and the figures come right after the words they belong to.
 
 - A phone shows less than its spec sheet says: Safari on a 390 × 844 iPhone leaves about 390 × 664 with its bars. Check phone scenes at 390 × 664, 360 × 612 and 320 × 568, and again with the bars slid away: pinned grounds reach to `100lvh`, their words stay inside `100svh`.
 - Pictures of a fixed height in `auto` columns overlap when room gets short. Give the columns `fr` in the ratio of the pictures (`.prints` in `Win.astro`).
@@ -200,8 +200,12 @@ One cut: two opposite corners are taken off at 45 degrees (`--facet`, `--cut`). 
 
 ## Motion
 
-- Scroll moves the big scenes: the opening shrinks to a print and gets signed, the models open and turn, the trophy spins, the team photos pull back from one person to everybody, 4,000 dots become a G, the glass stack opens.
-- The trophy's room opens as a diamond in the empty space under the links and rises from there, never on top of words.
+- Scroll moves the big scenes: the opening shrinks to a print and gets signed, the camera flies through the rooms, the models open and turn, the trophy spins, the team photos pull back from one person to everybody, 4,000 dots become a G, the glass stack opens.
+- Every flight goes through something that is there: past the eye's lesions onto the fires of the Earth, down to the plant, through the red wall of heat into the workbook, out of a screen, into the envelope. No cross-fades between unrelated pictures.
+- The words of a room come once the camera holds, and leave before it moves on. Letting go of the wheel always ends in a hold (`flight.rest`).
+- The film plays the same page: it moves the scroll, nothing else. Any key, wheel or touch hands the page back at that place.
+- Sound starts only after a button, follows the camera, and stays quiet enough to talk over (about -25 dB on average).
+- Hands: two pinches pull the page forward, one pinch drags it, a short pinch presses. Each gesture is taught once, by drawn hands.
 - Sections arrive on a slanted edge that flattens as they land (`data-edge`).
 - A title comes in behind one slanted sweep of light, once.
 - A print flies out of its place when it opens, and straightens.
@@ -217,7 +221,9 @@ These came out of measurements and are easy to break:
 - Gradients keep four stops or fewer. The fifth makes the GPU build a heavier program, about 200 ms in the middle of a scroll. Soft glows are tiny pictures (`tools/glow.py`).
 - No CSS filter on a large photo. The portrait's black and white is in the file.
 - Turning objects are single frames, decoded a few ahead (`win.ts`), never one huge strip.
-- The 3D rooms are built in small steps while the page rests, and their programs compile in the background (`src/world/director.ts`). A label stays unseen until its part is there.
+- The 3D rooms are built in small steps while the page rests, and their programs compile in the background (`src/world/director.ts`). The film waits until all of them are built.
+- During a flight only one of the two rooms is drawn fresh in each frame, the other keeps its last picture.
+- The hand tracking runs in a worker on the graphics chip. It gets the next camera picture only when it has read the last one. A label stays unseen until its part is there.
 - Shaders compile in the background before their figure is on screen, and `warm.ts` draws a tiny sample of every costly effect while the page rests, so nothing is built in the middle of a scroll.
 - Large tables are in the page at build time; the script changes only the cells that differ (`data/sheet.ts`, `figures/sheet.ts`).
 - Thousands of dots are drawn 500 at a time, and a canvas gets one tiny drawing before it is needed.

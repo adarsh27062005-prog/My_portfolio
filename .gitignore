@@ -8,3 +8,6 @@ __pycache__
 .claude
 docs
 PRODUCT.md
+
+# The engine of the hand control comes out of node_modules (astro.config.mjs)
+public/hands/vision_*

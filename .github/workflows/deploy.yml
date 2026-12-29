@@ -2,7 +2,15 @@ name: Publish the site
 on:
   push:
     branches: [main]
+  # Every morning in India: new satellite readings for the globe.
+  schedule:
+    - cron: '23 1 * * *'
+  # By hand: any older version of the whole site, for example v1. The morning run only renews a site that was built from the newest main, so an older one stays until you publish main again.
   workflow_dispatch:
+    inputs:
+      version:
+        description: 'What to publish: main (the newest) or a tag, for example v1'
+        default: main
 permissions:
   contents: write
   pages: write
@@ -10,25 +18,48 @@ concurrency:
   group: pages
   cancel-in-progress: true
 jobs:
-  publish:
+  look:
     runs-on: ubuntu-latest
+    outputs:
+      held: ${{ steps.look.outputs.held }}
+    steps:
+      - name: Is an older version being held?
+        id: look
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT" = schedule ] && ! gh api "repos/${GITHUB_REPOSITORY}/commits/gh-pages" --jq .commit.message | grep -q "^Site built from ${GITHUB_SHA::7}"; then echo 'held=yes' >> "$GITHUB_OUTPUT"; fi
+  publish:
+    needs: look
+    if: needs.look.outputs.held != 'yes'
+    runs-on: ubuntu-latest
+    env:
+      VERSION: ${{ inputs.version || 'main' }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.VERSION }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
       - run: npm ci
+      # If NASA cannot be reached, the last readings stay and the page shows their date.
+      - name: Read the satellite
+        run: if [ -f tools/fires.mjs ]; then node tools/fires.mjs; fi
       - run: npm run build
       # GitHub Pages serves the branch gh-pages. It holds one commit: the finished site.
       - name: Put the finished site on gh-pages
-        working-directory: dist
         env:
           TOKEN: ${{ github.token }}
         run: |
+          FROM="$(git rev-parse --short HEAD)"
+          if [ "$VERSION" = main ]; then NOTE="Site built from $FROM"; else NOTE="Held at $VERSION, built from $FROM"; fi
+          cd dist
           git init -q -b gh-pages
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -q -m "Site built from ${GITHUB_SHA::7}"
+          git commit -q -m "$NOTE"
           git push -q --force "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages
