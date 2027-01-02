@@ -1,0 +1,1 @@
+import{t as e}from"./name.CcFWVVJ8.js";var t=new e(document.querySelector(`[data-name]`));if(matchMedia(`(prefers-reduced-motion: reduce)`).matches)t.rests();else{t.draw(),t.live();let e=0,n=r=>{t.step((r-e)/1e3)&&t.draw(),e=r,requestAnimationFrame(n)};requestAnimationFrame(n)}
